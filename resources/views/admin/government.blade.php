@@ -8,7 +8,7 @@
 @endsection
 
 @section('content')
-    <div class="section-header flex items-end justify-between gap-6 mb-[34px] max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-[18px]">
+    <div class="section-header flex items-end justify-between gap-6 mb-8.5 max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-4.5">
       <div>
         <div class="kicker">
           Perangkat desa</div>
@@ -16,7 +16,7 @@
       </div>
       <a class="btn" href="{{ route('admin.government.form') }}">+ Tambah perangkat</a>
     </div>
-    <div class="card card-body p-[var(--panel-padding)]">
+    <div class="card card-body p-(--panel-padding)">
       <div class="table-wrap overflow-auto">
         <table class="table">
           <thead>

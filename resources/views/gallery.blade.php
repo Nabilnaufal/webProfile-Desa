@@ -4,7 +4,7 @@
 @section('active', 'gallery')
 
 @section('content')
-    <div class="container breadcrumb pt-[34px] pb-2.5 text-[0.86rem] text-[var(--muted)] max-[640px]:pt-6 max-[640px]:pb-2 [&_a]:font-extrabold [&_a]:text-[var(--primary)]">
+    <div class="container breadcrumb pt-8.5 pb-2.5 text-[0.86rem] text-(--muted) max-[640px]:pt-6 max-[640px]:pb-2 [&_a]:font-extrabold [&_a]:text-(--primary)">
       <a href="{{ route('home') }}">Home</a>
       / Galeri</div>
     <section class="page-hero" data-aos="fade-up">
@@ -15,7 +15,7 @@
         <p>Momen kecil, kerja bersama, dan lanskap yang kami jaga.</p>
       </div>
     </section>
-    <section class="section py-24 max-[640px]:py-[52px]">
+    <section class="section py-24 max-[640px]:py-13">
       <div class="container">
         <div class="gallery">
           <figure data-aos="fade-up">

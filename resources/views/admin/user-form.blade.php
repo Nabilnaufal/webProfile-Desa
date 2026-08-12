@@ -8,12 +8,12 @@
 @endsection
 
 @section('content')
-    <div class="card card-body p-[var(--panel-padding)]">
+    <div class="card card-body p-(--panel-padding)">
       <div class="kicker">
         Akses panel</div>
       <h1>Tambah pengguna admin</h1>
-      <form class="mt-[26px]">
-        <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-3.5 min-[641px]:gap-[18px]">
+      <form class="mt-6.5">
+        <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-3.5 min-[641px]:gap-4.5">
           <div class="form-field">
             <label class="label">Nama lengkap</label>
             <input class="input" placeholder="Contoh: Operator Konten">
@@ -52,7 +52,7 @@
             </textarea>
           </div>
         </div>
-        <div class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-[22px] max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full">
+        <div class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-5.5 max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full">
           <a class="btn ghost" href="{{ route('admin.users') }}">Batal</a>
           <button class="btn" type="button">Simpan user</button>
         </div>

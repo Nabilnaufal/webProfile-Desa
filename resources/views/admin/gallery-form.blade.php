@@ -8,12 +8,12 @@
 @endsection
 
 @section('content')
-    <div class="card card-body p-[var(--panel-padding)]">
+    <div class="card card-body p-(--panel-padding)">
       <div class="kicker">
         Media</div>
       <h1>Upload foto galeri</h1>
-      <form class="mt-[26px]">
-        <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-3.5 min-[641px]:gap-[18px]">
+      <form class="mt-6.5">
+        <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-3.5 min-[641px]:gap-4.5">
           <div class="form-field">
             <label class="label">Judul foto</label>
             <input class="input" placeholder="Contoh: Panorama desa">
@@ -42,7 +42,7 @@
           <div class="form-field full col-span-full">
             <label class="label">File foto</label>
             <input class="input" type="file">
-            <div class="map !min-h-[180px] max-[640px]:!min-h-[230px] max-[420px]:!min-h-[210px] mt-[12px]">
+            <div class="map min-h-45! max-[640px]:min-h-57.5! max-[420px]:min-h-52.5! mt-3">
               Preview foto galeri</div>
           </div>
           <div class="form-field full col-span-full">
@@ -55,7 +55,7 @@
             </textarea>
           </div>
         </div>
-        <div class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-[22px] max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full">
+        <div class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-5.5 max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full">
           <a class="btn ghost" href="{{ route('admin.gallery') }}">Batal</a>
           <button class="btn" type="button">Simpan foto</button>
         </div>

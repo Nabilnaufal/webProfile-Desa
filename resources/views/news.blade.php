@@ -5,7 +5,7 @@
 
 @section('content')
     <div
-            class="container breadcrumb pt-[34px] pb-2.5 text-[0.86rem] text-[var(--muted)] max-[640px]:pt-6 max-[640px]:pb-2 [&_a]:font-extrabold [&_a]:text-[var(--primary)]">
+            class="container breadcrumb pt-8.5 pb-2.5 text-[0.86rem] text-(--muted) max-[640px]:pt-6 max-[640px]:pb-2 [&_a]:font-extrabold [&_a]:text-(--primary)">
       <a href="{{ route('home') }}">Home</a>
       / Berita</div>
     <section class="page-hero" data-aos="fade-up">
@@ -16,12 +16,12 @@
         <p>Informasi, agenda, dan cerita kolaborasi dari Sukamaju.</p>
       </div>
     </section>
-    <section class="section py-24 max-[640px]:py-[52px]">
+    <section class="section py-24 max-[640px]:py-13">
       <div
-              class="container detail-layout grid grid-cols-1 min-[961px]:grid-cols-[minmax(0,1fr)_340px] gap-[22px] min-[641px]:gap-[30px]">
+              class="container detail-layout grid grid-cols-1 min-[961px]:grid-cols-[minmax(0,1fr)_340px] gap-5.5 min-[641px]:gap-7.5">
         <div>
           <div
-                  class="grid grid-2 gap-[18px] min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-2">
+                  class="grid grid-2 gap-4.5 min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-2">
             <a
                     data-aos="fade-up"
                     class="card news-card"
@@ -34,9 +34,9 @@
                       />
                 <span class="badge">12 Juni 2024</span>
               </div>
-              <div class="card-body p-[var(--panel-padding)]">
+              <div class="card-body p-(--panel-padding)">
                 <h3>Musyawarah Desa dorong ketahanan pangan</h3>
-                <p class="mt-[10px]">Warga menyusun agenda kolaborasi untuk musim tanam berikutnya.</p>
+                <p class="mt-2.5">Warga menyusun agenda kolaborasi untuk musim tanam berikutnya.</p>
               </div>
             </a>
             <a
@@ -51,9 +51,9 @@
                       />
                 <span class="badge">08 Juni 2024</span>
               </div>
-              <div class="card-body p-[var(--panel-padding)]">
+              <div class="card-body p-(--panel-padding)">
                 <h3>Pasar Minggu hadirkan produk terbaik lokal</h3>
-                <p class="mt-[10px]">Ruang temu baru bagi pelaku usaha dan keluarga.</p>
+                <p class="mt-2.5">Ruang temu baru bagi pelaku usaha dan keluarga.</p>
               </div>
             </a>
             <a
@@ -68,9 +68,9 @@
                       />
                 <span class="badge">02 Juni 2024</span>
               </div>
-              <div class="card-body p-[var(--panel-padding)]">
+              <div class="card-body p-(--panel-padding)">
                 <h3>Pemuda Sukamaju belajar pemasaran digital</h3>
-                <p class="mt-[10px]">Pelatihan dibuka untuk memperluas jangkauan produk desa.</p>
+                <p class="mt-2.5">Pelatihan dibuka untuk memperluas jangkauan produk desa.</p>
               </div>
             </a>
             <a
@@ -85,9 +85,9 @@
                       />
                 <span class="badge">28 Mei 2024</span>
               </div>
-              <div class="card-body p-[var(--panel-padding)]">
+              <div class="card-body p-(--panel-padding)">
                 <h3>Posyandu perkuat edukasi gizi keluarga</h3>
-                <p class="mt-[10px]">Kader dan orang tua bertukar praktik baik.</p>
+                <p class="mt-2.5">Kader dan orang tua bertukar praktik baik.</p>
               </div>
             </a>
           </div>
@@ -97,14 +97,14 @@
                 class="sidebar sticky top-28 self-start max-[960px]:static">
           <div
                   data-aos="fade-up"
-                  class="card card-body p-[var(--panel-padding)]">
+                  class="card card-body p-(--panel-padding)">
             <h3>Cari berita</h3>
             <input
-                    class="input mt-[15px]"
+                    class="input mt-3.75"
                     placeholder="Ketik kata kunci..."
                   />
-            <h3 class="mt-[28px]">Kategori</h3>
-            <div class="tags mt-[14px] flex flex-wrap items-center gap-3">
+            <h3 class="mt-7">Kategori</h3>
+            <div class="tags mt-3.5 flex flex-wrap items-center gap-3">
               <span class="badge">Pemerintahan</span>
               <span class="badge">Kegiatan</span>
               <span class="badge">Ekonomi Lokal</span>

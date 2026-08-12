@@ -7,55 +7,54 @@
     <header class="admin-topbar">
       <button class="admin-menu" aria-label="Buka sidebar">☰</button>
       <input class="input max-w-[320px]" placeholder="Cari menu atau data...">
-      <div class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-[22px] max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full">
-        <span class="badge">3 notifikasi</span>
+      <div class="actions flex items-center gap-3">
         <strong>Admin Desa</strong>
       </div>
     </header>
 @endsection
 
 @section('content')
-    <div class="section-header flex items-end justify-between gap-6 mb-[34px] max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-[18px]">
+    <div class="section-header flex items-end justify-between gap-6 mb-8.5 max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-4.5">
       <div>
         <div class="kicker">
           Ringkasan</div>
         <h1>Selamat pagi, Admin.</h1>
-        <p class="mt-[10px]">Berikut perkembangan konten Desa Sukamaju.</p>
+        <p class="mt-2.5">Berikut perkembangan konten Desa Sukamaju.</p>
       </div>
       <a class="btn" href="{{ route('admin.news.form') }}">+ Tulis Berita</a>
     </div>
-    <div class="grid grid-4 gap-[18px] min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-4">
-      <div class="card widget p-[clamp(24px,3vw,32px)] [&_strong]:block [&_strong]:text-[var(--primary)] [&_strong]:text-4xl">
+    <div class="grid grid-4 gap-4.5 min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-4">
+      <div class="card widget p-[clamp(24px,3vw,32px)] [&_strong]:block [&_strong]:text-(--primary) [&_strong]:text-4xl">
         <span class="meta">Halaman Profil</span>
         <strong>1</strong>
         <span class="badge">Aktif</span>
       </div>
-      <div class="card widget p-[clamp(24px,3vw,32px)] [&_strong]:block [&_strong]:text-[var(--primary)] [&_strong]:text-4xl">
+      <div class="card widget p-[clamp(24px,3vw,32px)] [&_strong]:block [&_strong]:text-(--primary) [&_strong]:text-4xl">
         <span class="meta">Data Perangkat</span>
         <strong>12</strong>
         <span class="badge">Terkurasi</span>
       </div>
-      <div class="card widget p-[clamp(24px,3vw,32px)] [&_strong]:block [&_strong]:text-[var(--primary)] [&_strong]:text-4xl">
+      <div class="card widget p-[clamp(24px,3vw,32px)] [&_strong]:block [&_strong]:text-(--primary) [&_strong]:text-4xl">
         <span class="meta">Pengunjung</span>
         <strong>12.480</strong>
         <span class="badge">+24% bulan ini</span>
       </div>
-      <div class="card widget p-[clamp(24px,3vw,32px)] [&_strong]:block [&_strong]:text-[var(--primary)] [&_strong]:text-4xl">
+      <div class="card widget p-[clamp(24px,3vw,32px)] [&_strong]:block [&_strong]:text-(--primary) [&_strong]:text-4xl">
         <span class="meta">Total Berita</span>
         <strong>38</strong>
         <span class="badge">+4 baru</span>
       </div>
     </div>
-    <div class="grid grid-2 mt-[22px] gap-[18px] min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-2">
-      <div class="card card-body p-[var(--panel-padding)]">
-        <div class="section-header !mb-[16px] flex items-end justify-between gap-6 mb-[34px] max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-[18px]">
+    <div class="grid grid-2 mt-5.5 gap-4.5 min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-2">
+      <div class="card card-body p-(--panel-padding)">
+        <div class="section-header mb-4! flex items-end justify-between gap-6 mb-8.5 max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-4.5">
           <div>
             <h3>Pengunjung website</h3>
             <p>30 hari terakhir</p>
           </div>
           <span class="badge">+24,5%</span>
         </div>
-        <div class="chart flex items-end gap-2.5 h-[220px] p-5 border border-[var(--line)] rounded-[15px] bg-white/[0.045]">
+        <div class="chart flex items-end gap-2.5 h-[220px] p-5 border border-(--line) rounded-[15px] bg-white/[0.045]">
           <span class="bar h-[28%]">
           </span>
           <span class="bar h-[42%]">
@@ -74,9 +73,9 @@
           </span>
         </div>
       </div>
-      <div class="card card-body p-[var(--panel-padding)]">
+      <div class="card card-body p-(--panel-padding)">
         <h3>Aktivitas terbaru</h3>
-        <div class="activity mt-[22px] grid gap-[17px]">
+        <div class="activity mt-5.5 grid gap-[17px]">
           <div class="activity-item flex items-start gap-3">
             <span class="dot">
             </span>
@@ -110,8 +109,8 @@
         </div>
       </div>
     </div>
-    <div class="card card-body mt-[22px] p-[var(--panel-padding)]">
-      <div class="section-header !mb-[14px] flex items-end justify-between gap-6 mb-[34px] max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-[18px]">
+    <div class="card card-body mt-5.5 p-(--panel-padding)">
+      <div class="section-header mb-3.5! flex items-end justify-between gap-6 mb-8.5 max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-4.5">
         <div>
           <h3>Berita terbaru</h3>
           <p>Publikasi yang baru diperbarui</p>

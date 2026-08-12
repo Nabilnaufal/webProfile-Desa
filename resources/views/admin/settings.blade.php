@@ -8,12 +8,12 @@
 @endsection
 
 @section('content')
-    <div class="card card-body p-[var(--panel-padding)]">
+    <div class="card card-body p-(--panel-padding)">
       <div class="kicker">
         Konfigurasi situs</div>
       <h1>Pengaturan umum</h1>
-      <form class="mt-[26px]">
-        <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-3.5 min-[641px]:gap-[18px]">
+      <form class="mt-6.5">
+        <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-3.5 min-[641px]:gap-4.5">
           <div class="form-field">
             <label class="label">Nama desa</label>
             <input class="input" value="Desa Sukamaju">

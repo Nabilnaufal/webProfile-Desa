@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>@yield('title', 'Admin') - Desa Sukamaju</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">
     @stack('styles')
 </head>
@@ -15,7 +16,7 @@
         <main class="admin-main min-w-0">
             @yield('topbar')
 
-            <div class="admin-content pt-[30px] pr-[30px] pb-10 pl-[18px] max-[960px]:pt-5 max-[960px]:px-3 max-[960px]:pb-[34px]">
+            <div class="admin-content pt-7.5 pr-7.5 pb-10 pl-4.5 max-[960px]:pt-5 max-[960px]:px-3 max-[960px]:pb-8.5">
                 @yield('content')
             </div>
         </main>
