@@ -1,0 +1,85 @@
+@php
+    $type = $type ?? 'full';
+@endphp
+
+<footer class="footer">
+    <div class="container">
+        @if ($type === 'compact')
+            <div class="footer-bottom !mt-0 flex justify-between gap-5 pt-5 mt-[42px] border-t border-white/12 text-[0.82rem] max-[640px]:block max-[640px]:mt-7 max-[640px]:[&_p+p]:mt-2">
+                <p>© 2024 Pemerintah Desa Sukamaju.</p>
+                <p><a href="{{ $link ?? route('home') }}">{{ $label ?? 'Kembali ke beranda' }}</a></p>
+            </div>
+        @elseif ($type === 'simple')
+            <div class="footer-grid grid grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-[1.4fr_1fr_1fr_1fr] gap-[26px] min-[641px]:gap-[38px]">
+                <div>
+                    <a class="brand" href="{{ route('home') }}">
+                        <span class="brand-mark">DS</span>
+                        <span>Desa Sukamaju<small>Kabupaten Sejahtera</small></span>
+                    </a>
+                    <p class="mt-[18px]">Jl. Raya Sukamaju No. 1, Kecamatan Makmur.</p>
+                </div>
+                <div>
+                    <h3>Jelajah</h3>
+                    <ul>
+                        <li><a href="{{ route('profile') }}">Profil Desa</a></li>
+                        <li><a href="{{ route('government') }}">Pemerintahan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Potensi</h3>
+                    <ul>
+                        <li><a href="{{ route('gallery') }}">Galeri</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Hubungi</h3>
+                    <ul>
+                        <li><a href="{{ route('contact') }}">(0265) 123-456</a></li>
+                        <li><a href="mailto:halo@desasukamaju.id">halo@desasukamaju.id</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom flex justify-between gap-5 pt-5 mt-[42px] border-t border-white/12 text-[0.82rem] max-[640px]:block max-[640px]:mt-7 max-[640px]:[&_p+p]:mt-2">
+                <p>© 2024 Pemerintah Desa Sukamaju.</p>
+                <p>Website Profil Desa</p>
+            </div>
+        @else
+            <div class="footer-grid grid grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-[1.4fr_1fr_1fr_1fr] gap-[26px] min-[641px]:gap-[38px]">
+                <div>
+                    <a class="brand" href="{{ route('home') }}">
+                        <span class="brand-mark">DS</span>
+                        <span>Desa Sukamaju<small>Kabupaten Sejahtera</small></span>
+                    </a>
+                    <p class="mt-[18px]">Jl. Raya Sukamaju No. 1, Kecamatan Makmur, Kabupaten Sejahtera.</p>
+                </div>
+                <div>
+                    <h3>Jelajah</h3>
+                    <ul>
+                        <li><a href="{{ route('profile') }}">Profil Desa</a></li>
+                        <li><a href="{{ route('government') }}">Pemerintahan</a></li>
+                        <li><a href="{{ route('news') }}">Berita</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Informasi</h3>
+                    <ul>
+                        <li><a href="{{ route('gallery') }}">Galeri</a></li>
+                        <li><a href="{{ route('contact') }}">Kontak</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Terhubung</h3>
+                    <ul>
+                        <li><a href="{{ route('contact') }}">(0265) 123-456</a></li>
+                        <li><a href="mailto:halo@desasukamaju.id">halo@desasukamaju.id</a></li>
+                        <li><a href="{{ route('contact') }}">Instagram · Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom flex justify-between gap-5 pt-5 mt-[42px] border-t border-white/12 text-[0.82rem] max-[640px]:block max-[640px]:mt-7 max-[640px]:[&_p+p]:mt-2">
+                <p>© 2024 Pemerintah Desa Sukamaju.</p>
+                <p>Website Profil Desa · Transparan & Terbuka</p>
+            </div>
+        @endif
+    </div>
+</footer>
