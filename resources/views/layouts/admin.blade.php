@@ -19,6 +19,7 @@
             @yield('topbar')
 
             <div class="admin-content pt-7.5 pr-7.5 pb-10 pl-4.5 max-[960px]:pt-5 max-[960px]:px-3 max-[960px]:pb-8.5">
+                @include('partials.flash')
                 @yield('content')
             </div>
         </main>
