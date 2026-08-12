@@ -3,10 +3,11 @@
 @endphp
 
 <header class="site-header">
-    <div class="container nav-inner flex items-center justify-between gap-5 w-auto min-h-16.5 py-2.5 pr-[13px] pl-4.5 max-[640px]:min-h-14 max-[640px]:py-2 max-[640px]:px-2.5">
+    <div
+        class="container nav-inner flex items-center justify-between gap-5 w-auto min-h-16.5 py-2.5 pr-[13px] pl-4.5 max-[640px]:min-h-14 max-[640px]:py-2 max-[640px]:px-2.5">
         <a class="brand" href="{{ route('home') }}">
             <span class="brand-mark">DS</span>
-            <span>Desa Sukamaju<small>Kabupaten Sejahtera</small></span>
+            <span>{{ $appSettings->nama_desa }}<small>Kabupaten Deli Serdang</small></span>
         </a>
         <nav class="nav-links">
             <a @class(['active' => $activePage === 'home']) href="{{ route('home') }}">Home</a>
@@ -18,7 +19,8 @@
             <a href="#">Unit Desa & UMKM</a>
         </nav>
         <a class="btn" href="{{ route('admin.dashboard') }}">Login Admin</a>
-        <button class="menu-btn" data-menu aria-expanded="false" aria-controls="mobile-nav" aria-label="Buka menu">☰</button>
+        <button class="menu-btn" data-menu aria-expanded="false" aria-controls="mobile-nav"
+            aria-label="Buka menu">☰</button>
     </div>
     <nav id="mobile-nav" class="mobile-panel container" data-mobile-panel>
         <a href="{{ route('home') }}">Home</a>
