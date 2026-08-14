@@ -18,8 +18,8 @@
                 class="fa-solid fa-newspaper fa-fw mr-2"></i>Berita</a>
         <a @class(['active' => $activePage === 'gallery']) href="{{ route('admin.gallery') }}"><i
                 class="fa-solid fa-images fa-fw mr-2"></i>Galeri</a>
-        <a @class(['active' => $activePage === 'users']) href="{{ route('admin.users') }}"><i
-                class="fa-solid fa-users fa-fw mr-2"></i>Users</a>
+        {{-- <a @class(['active' => $activePage === 'users']) href="{{ route('admin.users') }}"><i --}}
+        {{--        class="fa-solid fa-users fa-fw mr-2"></i>Users</a> --}}
         <a @class(['active' => $activePage === 'settings']) href="{{ route('admin.settings.index') }}"><i
                 class="fa-solid fa-gear fa-fw mr-2"></i>Settings</a>
     </nav>

@@ -779,11 +779,25 @@ p {
   letter-spacing: -0.02em;
 }
 
+.news-card h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .unit-card p,
 .umkm-card p,
 .news-card p,
 .product-card p {
   line-height: 1.65;
+}
+
+.news-card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .unit-card:hover,

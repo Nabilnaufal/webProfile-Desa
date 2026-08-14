@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\admin\GalleryController;
+use App\Http\Controllers\admin\NewsController;
 use App\Http\Controllers\admin\PemerintahanController;
 use App\Http\Controllers\admin\ProfilDesaController;
 use App\Http\Controllers\admin\SettingController;
 use App\Http\Controllers\user\GalleryController as UserGalleryController;
 use App\Http\Controllers\user\HomeController;
+use App\Http\Controllers\user\NewsController as UserNewsController;
 use App\Http\Controllers\user\PemerintahanController as UserPemerintahanController;
 use App\Http\Controllers\user\ProfilDesaController as UserProfilDesaController;
 use Illuminate\Support\Facades\Route;
@@ -13,8 +15,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/profil', [UserProfilDesaController::class, 'index'])->name('profile');
 Route::get('/pemerintahan', [UserPemerintahanController::class, 'index'])->name('government');
-Route::view('/berita', 'news')->name('news');
-Route::view('/berita/detail', 'news-detail')->name('news.detail');
+Route::get('/berita', [UserNewsController::class, 'index'])->name('news');
+Route::get('/berita/{news}/show', [UserNewsController::class, 'show'])->name('news.show');
 Route::get('/galeri', [UserGalleryController::class, 'index'])->name('gallery');
 Route::view('/kontak', 'contact')->name('contact');
 
@@ -35,7 +37,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::view('/government/form', 'admin.government-form')->name('government.form');
 
     /* ==== News ===== */
-    Route::view('/news', 'admin.news')->name('news');
+    Route::get('/news', [NewsController::class, 'index'])->name('news');
+    Route::post('/news', [NewsController::class, 'store'])->name('news.store');
+    Route::delete('/news/{news}', [NewsController::class, 'destroy'])->name('news.destroy');
+    Route::get('/news/{news}/edit', [NewsController::class, 'edit'])->name('news.edit');
+    Route::put('/news/{news}', [NewsController::class, 'update'])->name('news.update');
     Route::view('/news/form', 'admin.news-form')->name('news.form');
 
     /* ==== gallery ===== */
