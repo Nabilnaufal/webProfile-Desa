@@ -1,31 +1,56 @@
 <?php
 
+use App\Http\Controllers\admin\GalleryController;
+use App\Http\Controllers\admin\PemerintahanController;
+use App\Http\Controllers\admin\ProfilDesaController;
 use App\Http\Controllers\admin\SettingController;
+use App\Http\Controllers\user\GalleryController as UserGalleryController;
 use App\Http\Controllers\user\HomeController;
+use App\Http\Controllers\user\PemerintahanController as UserPemerintahanController;
+use App\Http\Controllers\user\ProfilDesaController as UserProfilDesaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::view('/profil', 'profile')->name('profile');
-Route::view('/pemerintahan', 'government')->name('government');
+Route::get('/profil', [UserProfilDesaController::class, 'index'])->name('profile');
+Route::get('/pemerintahan', [UserPemerintahanController::class, 'index'])->name('government');
 Route::view('/berita', 'news')->name('news');
 Route::view('/berita/detail', 'news-detail')->name('news.detail');
-Route::view('/galeri', 'gallery')->name('gallery');
+Route::get('/galeri', [UserGalleryController::class, 'index'])->name('gallery');
 Route::view('/kontak', 'contact')->name('contact');
 
 Route::prefix('admin')->name('admin.')->group(function () {
+    /* ==== dashboard ===== */
     Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
-    Route::view('/profile', 'admin.profile')->name('profile');
-    Route::view('/government', 'admin.government')->name('government');
+
+    /* ==== Profile ===== */
+    Route::get('/profile', [ProfilDesaController::class, 'index'])->name('profile.index');
+    Route::put('/profile', [ProfilDesaController::class, 'update'])->name('profile.update');
+
+    /* ==== government ===== */
+    Route::get('/government', [PemerintahanController::class, 'index'])->name('government.index');
+    Route::post('/government', [PemerintahanController::class, 'store'])->name('government.store');
+    Route::delete('/government/{pemerintahan}', [PemerintahanController::class, 'destroy'])->name('government.destroy');
+    Route::get('/government/{pemerintahan}/edit', [PemerintahanController::class, 'edit'])->name('government.edit');
+    Route::put('/government/{pemerintahan}', [PemerintahanController::class, 'update'])->name('government.update');
     Route::view('/government/form', 'admin.government-form')->name('government.form');
+
+    /* ==== News ===== */
     Route::view('/news', 'admin.news')->name('news');
     Route::view('/news/form', 'admin.news-form')->name('news.form');
-    Route::view('/gallery', 'admin.gallery')->name('gallery');
+
+    /* ==== gallery ===== */
+    Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');
+    Route::post('/gallery', [GalleryController::class, 'store'])->name('gallery.store');
+    Route::delete('/gallery/{gallery}', [GalleryController::class, 'destroy'])->name('gallery.destroy');
+    Route::get('/gallery/{gallery}/edit', [GalleryController::class, 'edit'])->name('gallery.edit');
+    Route::put('/gallery/{gallery}', [GalleryController::class, 'update'])->name('gallery.update');
     Route::view('/gallery/form', 'admin.gallery-form')->name('gallery.form');
+
+    /* ==== users ===== */
     Route::view('/users', 'admin.users')->name('users');
     Route::view('/users/form', 'admin.user-form')->name('users.form');
-    Route::get('/settings', [SettingController::class, 'index'])
-        ->name('settings.index');
 
-    Route::put('/settings', [SettingController::class, 'update'])
-        ->name('settings.update');
+    /* ==== settings ===== */
+    Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
+    Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
 });

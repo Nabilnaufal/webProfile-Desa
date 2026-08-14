@@ -10,9 +10,9 @@
     <nav class="admin-nav">
         <a @class(['active' => $activePage === 'dashboard']) href="{{ route('admin.dashboard') }}"><i
                 class="fa-solid fa-gauge-high fa-fw mr-2"></i>Dashboard</a>
-        <a @class(['active' => $activePage === 'profile']) href="{{ route('admin.profile') }}"><i
+        <a @class(['active' => $activePage === 'profile']) href="{{ route('admin.profile.index') }}"><i
                 class="fa-solid fa-landmark fa-fw mr-2"></i>Profil Desa</a>
-        <a @class(['active' => $activePage === 'government']) href="{{ route('admin.government') }}"><i
+        <a @class(['active' => $activePage === 'government']) href="{{ route('admin.government.index') }}"><i
                 class="fa-solid fa-users-gear fa-fw mr-2"></i>Pemerintahan</a>
         <a @class(['active' => $activePage === 'news']) href="{{ route('admin.news') }}"><i
                 class="fa-solid fa-newspaper fa-fw mr-2"></i>Berita</a>

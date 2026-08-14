@@ -190,9 +190,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (image) {
       const modal = $("#lightbox");
       const target = $("#lightbox-image");
+      const titleTarget = $("#lightbox-title");
+      const categoryTarget = $("#lightbox-category");
+      const dateTarget = $("#lightbox-date");
+      const captionTarget = $("#lightbox-caption");
       if (modal && target) {
         target.src = image.src;
         target.alt = image.alt;
+        if (titleTarget) titleTarget.textContent = image.dataset.title || image.alt || "";
+        if (categoryTarget) {
+          if (image.dataset.category) {
+            categoryTarget.textContent = image.dataset.category;
+            categoryTarget.style.display = "inline-block";
+          } else {
+            categoryTarget.style.display = "none";
+          }
+        }
+        if (dateTarget) dateTarget.textContent = image.dataset.date || "";
+        if (captionTarget) captionTarget.textContent = image.dataset.caption || "";
         setOpen(modal, true);
       }
     }

@@ -21,50 +21,19 @@
         <div class="container">
             <div
                 class="grid grid-4 gap-4.5 min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-4">
-                <div class="card">
-                    <div
-                        class="media relative h-[215px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84] [&_img]:transition-[transform,filter] [&_img]:duration-[420ms] [&_img]:ease-[ease] [&_.badge]:absolute [&_.badge]:left-4 [&_.badge]:top-4 [&_.badge]:bg-[rgba(8,24,18,0.72)] [&_.badge]:backdrop-blur-xl">
-                        <img src="https://placehold.co/500x600/d4ebd6/1b4332?text=Budi" alt="Budi Santoso" />
-                    </div>
-                    <div class="card-body p-(--panel-padding)">
-                        <h3>Budi Santoso</h3>
-                        <p class="meta">Kepala Desa</p>
+                @foreach ($kabinet as $item)
+                    <div class="card">
+                        <div
+                            class="media relative h-[350px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84] [&_img]:transition-[transform,filter] [&_img]:duration-[420ms] [&_img]:ease-[ease] [&_.badge]:absolute [&_.badge]:left-4 [&_.badge]:top-4 [&_.badge]:bg-[rgba(8,24,18,0.72)] [&_.badge]:backdrop-blur-xl">
+                            <img src="{{ asset('images/' . $item->foto) }}" alt="Budi Santoso" />
+                        </div>
+                        <div class="card-body p-(--panel-padding)">
+                            <h3>{{ $item->nama_lengkap }}</h3>
+                            <p class="meta">{{ $item->jabatan }}</p>
 
+                        </div>
                     </div>
-                </div>
-                <div class="card">
-                    <div
-                        class="media relative h-[215px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84] [&_img]:transition-[transform,filter] [&_img]:duration-[420ms] [&_img]:ease-[ease] [&_.badge]:absolute [&_.badge]:left-4 [&_.badge]:top-4 [&_.badge]:bg-[rgba(8,24,18,0.72)] [&_.badge]:backdrop-blur-xl">
-                        <img src="https://placehold.co/500x600/e0efdc/1b4332?text=Sari" alt="Sari Wulandari" />
-                    </div>
-                    <div class="card-body p-(--panel-padding)">
-                        <h3>Sari Wulandari</h3>
-                        <p class="meta">Sekretaris Desa</p>
-
-                    </div>
-                </div>
-                <div class="card">
-                    <div
-                        class="media relative h-[215px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84] [&_img]:transition-[transform,filter] [&_img]:duration-[420ms] [&_img]:ease-[ease] [&_.badge]:absolute [&_.badge]:left-4 [&_.badge]:top-4 [&_.badge]:bg-[rgba(8,24,18,0.72)] [&_.badge]:backdrop-blur-xl">
-                        <img src="https://placehold.co/500x600/e8f0db/1b4332?text=Rizal" alt="Rizal Hidayat" />
-                    </div>
-                    <div class="card-body p-(--panel-padding)">
-                        <h3>Rizal Hidayat</h3>
-                        <p class="meta">Kaur Keuangan</p>
-
-                    </div>
-                </div>
-                <div class="card">
-                    <div
-                        class="media relative h-[215px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84] [&_img]:transition-[transform,filter] [&_img]:duration-[420ms] [&_img]:ease-[ease] [&_.badge]:absolute [&_.badge]:left-4 [&_.badge]:top-4 [&_.badge]:bg-[rgba(8,24,18,0.72)] [&_.badge]:backdrop-blur-xl">
-                        <img src="https://placehold.co/500x600/dfebd7/1b4332?text=Yuni" alt="Yuni Lestari" />
-                    </div>
-                    <div class="card-body p-(--panel-padding)">
-                        <h3>Yuni Lestari</h3>
-                        <p class="meta">Kaur Pelayanan</p>
-
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>

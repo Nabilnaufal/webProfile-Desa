@@ -23,17 +23,17 @@
             <div>
                 <div class="kicker">
                     Sambutan Kepala Desa</div>
-                <h2>“Desa maju dimulai dari warga yang saling percaya.”</h2>
+                <h2>“{{ $data->judul }}”</h2>
                 <p class="mt-4.5">Selamat datang di rumah digital Desa Marindal 2. Semoga ruang ini menjadi jembatan
                     informasi,
                     kolaborasi, dan pelayanan publik yang semakin dekat dengan masyarakat.</p>
-                <p class="mt-4.5 font-extrabold text-(--ink)!">Budi Santoso
+                <p class="mt-4.5 font-extrabold text-(--ink)!">{{ $kepala_desa->nama_lengkap }}
                     <br>
                     <span class="meta">Kepala Desa Marindal 2</span>
                 </p>
             </div>
-            <div class="photo profile-leader-photo" data-aos="zoom-in">
-                <img src="https://placehold.co/900x720/236b38/ffffff?text=Kepala+Desa" alt="Kepala Desa Marindal 2">
+            <div class="photo " data-aos="zoom-in">
+                <img src="{{ asset('images/' . $kepala_desa->foto) }}" alt="Kepala Desa Marindal 2">
             </div>
         </div>
     </section>
@@ -43,8 +43,7 @@
                 <div class="kicker">
                     Sejarah</div>
                 <h2>Berakar pada gotong royong.</h2>
-                <p class="mt-4">Marindal 2 dibentuk dari semangat warga untuk merawat tanah, air, dan hubungan antar
-                    keluarga. Hari ini, nilai itu menjadi fondasi pembangunan yang inklusif dan berkelanjutan.</p>
+                <p class="mt-4">{{ $data->sejarah }}</p>
             </div>
             <div data-aos="fade-up" class="card card-body p-(--panel-padding)">
                 <div class="kicker">
@@ -68,7 +67,11 @@
                 <h2>Ruang hidup Marindal 2.</h2>
                 <p class="mt-3.5">Empat dusun dengan karakter dan potensi yang beragam.</p>
                 <div class="map mt-6" data-aos="zoom-in">
-                    Placeholder Peta Desa</div>
+                    <a href="https://maps.app.goo.gl/LKbaSHC75P73VdEU9">
+                        <img src="{{ asset('images/map_marindal2.jpeg') }}" class="rounded-2xl"
+                            alt="Peta wilayah Desa Marindal 2">
+                    </a>
+                </div>
             </div>
             <div>
                 <div class="kicker">
@@ -78,22 +81,22 @@
                 <div class="grid grid-2 mt-6 gap-4.5 min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-2">
                     <div data-aos="fade-up"
                         class="card stat p-(--panel-padding) [&_strong]:block [&_strong]:font-['Manrope'] [&_strong]:text-(--primary) [&_strong]:text-[2.1rem] [&_strong]:leading-none max-[640px]:[&_strong]:text-[1.72rem] [&_span]:block [&_span]:mt-2 [&_span]:text-(--muted) [&_span]:text-base">
-                        <strong>4</strong>
+                        <strong>{{ $data->dusun }}</strong>
                         <span>Dusun</span>
                     </div>
                     <div data-aos="fade-up"
                         class="card stat p-(--panel-padding) [&_strong]:block [&_strong]:font-['Manrope'] [&_strong]:text-(--primary) [&_strong]:text-[2.1rem] [&_strong]:leading-none max-[640px]:[&_strong]:text-[1.72rem] [&_span]:block [&_span]:mt-2 [&_span]:text-(--muted) [&_span]:text-base">
-                        <strong>12</strong>
+                        <strong>{{ $data->kelompok_tani }}</strong>
                         <span>Kelompok tani</span>
                     </div>
                     <div data-aos="fade-up"
                         class="card stat p-(--panel-padding) [&_strong]:block [&_strong]:font-['Manrope'] [&_strong]:text-(--primary) [&_strong]:text-[2.1rem] [&_strong]:leading-none max-[640px]:[&_strong]:text-[1.72rem] [&_span]:block [&_span]:mt-2 [&_span]:text-(--muted) [&_span]:text-base">
-                        <strong>3</strong>
+                        <strong>{{ $data->destinasi_alam }}</strong>
                         <span>Destinasi alam</span>
                     </div>
                     <div data-aos="fade-up"
                         class="card stat p-(--panel-padding) [&_strong]:block [&_strong]:font-['Manrope'] [&_strong]:text-(--primary) [&_strong]:text-[2.1rem] [&_strong]:leading-none max-[640px]:[&_strong]:text-[1.72rem] [&_span]:block [&_span]:mt-2 [&_span]:text-(--muted) [&_span]:text-base">
-                        <strong>86</strong>
+                        <strong>{{ $data->jumlah_umkm }}</strong>
                         <span>UMKM aktif</span>
                     </div>
                 </div>

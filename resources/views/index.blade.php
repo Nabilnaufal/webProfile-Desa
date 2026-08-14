@@ -93,22 +93,22 @@
                 class="grid grid-4 gap-4.5 min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-4">
                 <div data-aos="fade-up"
                     class="card stat p-(--panel-padding) [&_strong]:block [&_strong]:font-['Manrope'] [&_strong]:text-(--primary) [&_strong]:text-[2.1rem] [&_strong]:leading-none max-[640px]:[&_strong]:text-[1.72rem] [&_span]:block [&_span]:mt-2 [&_span]:text-(--muted) [&_span]:text-base">
-                    <strong>8.420</strong>
+                    <strong>{{ $data_desa->total_penduduk }}</strong>
                     <span>Jiwa penduduk</span>
                 </div>
                 <div data-aos="fade-up"
                     class="card stat p-(--panel-padding) [&_strong]:block [&_strong]:font-['Manrope'] [&_strong]:text-(--primary) [&_strong]:text-[2.1rem] [&_strong]:leading-none max-[640px]:[&_strong]:text-[1.72rem] [&_span]:block [&_span]:mt-2 [&_span]:text-(--muted) [&_span]:text-base">
-                    <strong>2.386</strong>
+                    <strong>{{ $data_desa->total_kepala_keluarga }}</strong>
                     <span>Kepala keluarga</span>
                 </div>
                 <div data-aos="fade-up"
                     class="card stat p-(--panel-padding) [&_strong]:block [&_strong]:font-['Manrope'] [&_strong]:text-(--primary) [&_strong]:text-[2.1rem] [&_strong]:leading-none max-[640px]:[&_strong]:text-[1.72rem] [&_span]:block [&_span]:mt-2 [&_span]:text-(--muted) [&_span]:text-base">
-                    <strong>1.245</strong>
+                    <strong>{{ $data_desa->luas }}</strong>
                     <span>Hektare luas desa</span>
                 </div>
                 <div data-aos="fade-up"
                     class="card stat p-(--panel-padding) [&_strong]:block [&_strong]:font-['Manrope'] [&_strong]:text-(--primary) [&_strong]:text-[2.1rem] [&_strong]:leading-none max-[640px]:[&_strong]:text-[1.72rem] [&_span]:block [&_span]:mt-2 [&_span]:text-(--muted) [&_span]:text-base">
-                    <strong>18</strong>
+                    <strong>{{ $data_desa->layanan_publik }}</strong>
                     <span>Layanan publik</span>
                 </div>
             </div>
