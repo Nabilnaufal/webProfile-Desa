@@ -7,6 +7,7 @@ use App\Http\Controllers\admin\NewsController;
 use App\Http\Controllers\admin\PemerintahanController;
 use App\Http\Controllers\admin\ProfilDesaController;
 use App\Http\Controllers\admin\SettingController;
+use App\Http\Controllers\admin\UserController as AdminUserController;
 use App\Http\Controllers\user\ContactController;
 use App\Http\Controllers\user\GalleryController as UserGalleryController;
 use App\Http\Controllers\user\HomeController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\user\PemerintahanController as UserPemerintahanControll
 use App\Http\Controllers\user\ProfilDesaController as UserProfilDesaController;
 use Illuminate\Support\Facades\Route;
 
+// Halaman Publik
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/profil', [UserProfilDesaController::class, 'index'])->name('profile');
 Route::get('/pemerintahan', [UserPemerintahanController::class, 'index'])->name('government');
@@ -24,7 +26,8 @@ Route::get('/galeri', [UserGalleryController::class, 'index'])->name('gallery');
 Route::get('/kontak', [ContactController::class, 'index'])->name('contact');
 Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:5,1');
 
-Route::prefix('admin')->name('admin.')->group(function () {
+// Halaman Panel Admin (Terproteksi Autentikasi Admin & Verification Email)
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified'])->group(function () {
     /* ==== dashboard ===== */
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -60,11 +63,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/contacts', [AdminContactController::class, 'index'])->name('contact.index');
     Route::delete('/contacts/{contact}', [AdminContactController::class, 'destroy'])->name('contact.destroy');
 
-    /* ==== users ===== */
-    Route::view('/users', 'admin.users')->name('users');
-    Route::view('/users/form', 'admin.user-form')->name('users.form');
+    /* ==== users / admin account management ===== */
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users');
+    Route::get('/users/edit', [AdminUserController::class, 'edit'])->name('users.edit');
+    Route::put('/users', [AdminUserController::class, 'update'])->name('users.update');
 
     /* ==== settings ===== */
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
 });
+
+require __DIR__.'/auth.php';

@@ -20,12 +20,20 @@
                 class="fa-solid fa-images fa-fw mr-2"></i>Galeri</a>
         <a @class(['active' => $activePage === 'contact']) href="{{ route('admin.contact.index') }}"><i
                 class="fa-solid fa-envelope fa-fw mr-2"></i>Pesan Masuk</a>
-        {{-- <a @class(['active' => $activePage === 'users']) href="{{ route('admin.users') }}"><i --}}
-        {{--        class="fa-solid fa-users fa-fw mr-2"></i>Users</a> --}}
+        <a @class(['active' => $activePage === 'users']) href="{{ route('admin.users') }}"><i
+                class="fa-solid fa-user-gear fa-fw mr-2"></i>Pengaturan User</a>
         <a @class(['active' => $activePage === 'settings']) href="{{ route('admin.settings.index') }}"><i
                 class="fa-solid fa-gear fa-fw mr-2"></i>Settings</a>
     </nav>
-    <a class="btn light mt-7 mx-2.5 mb-0 inline-flex items-center justify-center gap-2" href="{{ route('home') }}">
-        <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat website
-    </a>
+    <div class="mt-6 mx-2.5 space-y-2.5">
+        <a class="btn light w-full inline-flex items-center justify-center gap-2" href="{{ route('home') }}" target="_blank">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat website
+        </a>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="btn ghost w-full inline-flex items-center justify-center gap-2 text-red-600 hover:text-red-700 hover:bg-red-50 border border-red-200">
+                <i class="fa-solid fa-right-from-bracket text-red-500"></i> Keluar / Logout
+            </button>
+        </form>
+    </div>
 </aside>

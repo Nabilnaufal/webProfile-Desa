@@ -8,9 +8,17 @@
         <button class="admin-menu" aria-label="Buka sidebar">☰</button>
         <div class="actions flex items-center justify-between w-full">
             <span class="font-bold text-gray-700">Panel Administrasi Desa</span>
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-user-shield text-emerald-700"></i>
-                <strong class="text-sm text-gray-800">Admin Desa</strong>
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-user-shield text-emerald-700"></i>
+                    <strong class="text-sm text-gray-800">{{ auth()->user()?->name ?? 'Admin Desa' }}</strong>
+                </div>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <button type="submit" class="text-xs font-bold text-red-600 hover:text-red-800 bg-red-50 hover:bg-red-100 px-2.5 py-1 rounded-lg border border-red-200 transition" title="Keluar / Logout">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
+                    </button>
+                </form>
             </div>
         </div>
     </header>
@@ -119,17 +127,12 @@
 
             const labels = {!! json_encode($chartLabels) !!};
             const visitorsData = {!! json_encode($chartVisitors) !!};
-            const pageviewsData = {!! json_encode($chartPageviews) !!};
 
             // Canvas gradient background
             const chartCtx = ctx.getContext('2d');
             const gradientPrimary = chartCtx.createLinearGradient(0, 0, 0, 300);
             gradientPrimary.addColorStop(0, 'rgba(35, 107, 56, 0.35)');
             gradientPrimary.addColorStop(1, 'rgba(35, 107, 56, 0.0)');
-
-            const gradientSecondary = chartCtx.createLinearGradient(0, 0, 0, 300);
-            gradientSecondary.addColorStop(0, 'rgba(127, 165, 31, 0.25)');
-            gradientSecondary.addColorStop(1, 'rgba(127, 165, 31, 0.0)');
 
             new Chart(ctx, {
                 type: 'line',
@@ -149,21 +152,6 @@
                             pointBorderWidth: 2,
                             pointRadius: 4,
                             pointHoverRadius: 6
-                        },
-                        {
-                            label: 'Total Halaman Dilihat (Hits)',
-                            data: pageviewsData,
-                            borderColor: '#7fa51f', // Website secondary lime green
-                            backgroundColor: gradientSecondary,
-                            borderWidth: 2,
-                            borderDash: [4, 4],
-                            fill: true,
-                            tension: 0.38,
-                            pointBackgroundColor: '#7fa51f',
-                            pointBorderColor: '#ffffff',
-                            pointBorderWidth: 2,
-                            pointRadius: 3,
-                            pointHoverRadius: 5
                         }
                     ]
                 },
