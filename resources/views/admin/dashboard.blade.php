@@ -13,12 +13,7 @@
                     <i class="fa-solid fa-user-shield text-emerald-700"></i>
                     <strong class="text-sm text-gray-800">{{ auth()->user()?->name ?? 'Admin Desa' }}</strong>
                 </div>
-                <form method="POST" action="{{ route('logout') }}" class="inline">
-                    @csrf
-                    <button type="submit" class="text-xs font-bold text-red-600 hover:text-red-800 bg-red-50 hover:bg-red-100 px-2.5 py-1 rounded-lg border border-red-200 transition" title="Keluar / Logout">
-                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
-                    </button>
-                </form>
+
             </div>
         </div>
     </header>
@@ -29,14 +24,15 @@
         class="section-header flex items-end justify-between gap-6 mb-8.5 max-[640px]:block max-[640px]:mb-6 [&_p]:max-w-[530px] [&_p]:text-[1.05rem] max-[640px]:[&_p]:text-[0.96rem] max-[640px]:[&_.btn]:mt-4.5">
         <div>
             <div class="kicker">Ringkasan</div>
-            <h1>Selamat datang, Admin.</h1>
+            <h1>Selamat datang, {{ auth()->user()?->name ?? 'Admin Desa' }}</h1>
             <p class="mt-2.5">Berikut statistik pengunjung dan perkembangan konten {{ $appSettings->nama_desa }}.</p>
         </div>
         <a class="btn" href="{{ route('admin.news.form') }}">+ Tulis Berita</a>
     </div>
 
     {{-- STATISTIC WIDGET CARDS --}}
-    <div class="grid grid-4 gap-4.5 min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-4">
+    <div
+        class="grid grid-4 gap-4.5 min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-4">
         <div class="card widget p-[clamp(24px,3vw,32px)] [&_strong]:block [&_strong]:text-(--primary) [&_strong]:text-4xl">
             <span class="meta">Pesan Masuk Bulan ini</span>
             <strong>{{ number_format($totalPesanBulanIni, 0, ',', '.') }}</strong>
@@ -58,16 +54,19 @@
     {{-- CHART JS VISITOR ANALYTICS SECTION --}}
     <div class="grid grid-1 mt-5.5 gap-4.5 min-w-0">
         <div class="card card-body p-(--panel-padding)">
-            <div class="section-header mb-4! flex items-center justify-between gap-6 max-[640px]:flex-col max-[640px]:items-start">
+            <div
+                class="section-header mb-4! flex items-center justify-between gap-6 max-[640px]:flex-col max-[640px]:items-start">
                 <div>
                     <h3 class="text-xl font-bold text-gray-900 flex items-center gap-2">
                         <i class="fa-solid fa-chart-line text-emerald-600"></i>
                         Grafik Pengunjung Website
                     </h3>
-                    <p class="text-sm text-gray-500">Statistik lalu lintas 14 hari terakhir (Unik Visitor vs Total Pageviews)</p>
+                    <p class="text-sm text-gray-500">Statistik lalu lintas 14 hari terakhir (Unik Visitor vs Total
+                        Pageviews)</p>
                 </div>
                 <div class="flex items-center gap-3">
-                    <span class="badge {{ $persentasePertumbuhan >= 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' }} text-xs px-3 py-1 rounded-full font-bold">
+                    <span
+                        class="badge {{ $persentasePertumbuhan >= 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' }} text-xs px-3 py-1 rounded-full font-bold">
                         {{ $persentasePertumbuhan >= 0 ? '+' : '' }}{{ $persentasePertumbuhan }}% dibanding bulan lalu
                     </span>
                 </div>
@@ -138,22 +137,20 @@
                 type: 'line',
                 data: {
                     labels: labels,
-                    datasets: [
-                        {
-                            label: 'Pengunjung Unik',
-                            data: visitorsData,
-                            borderColor: '#236b38', // Website primary green
-                            backgroundColor: gradientPrimary,
-                            borderWidth: 3,
-                            fill: true,
-                            tension: 0.38,
-                            pointBackgroundColor: '#236b38',
-                            pointBorderColor: '#ffffff',
-                            pointBorderWidth: 2,
-                            pointRadius: 4,
-                            pointHoverRadius: 6
-                        }
-                    ]
+                    datasets: [{
+                        label: 'Pengunjung Unik',
+                        data: visitorsData,
+                        borderColor: '#236b38', // Website primary green
+                        backgroundColor: gradientPrimary,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.38,
+                        pointBackgroundColor: '#236b38',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }]
                 },
                 options: {
                     responsive: true,
@@ -180,8 +177,15 @@
                         },
                         tooltip: {
                             backgroundColor: '#1f2d1f',
-                            titleFont: { family: "'DM Sans', sans-serif", size: 13, weight: 'bold' },
-                            bodyFont: { family: "'DM Sans', sans-serif", size: 12 },
+                            titleFont: {
+                                family: "'DM Sans', sans-serif",
+                                size: 13,
+                                weight: 'bold'
+                            },
+                            bodyFont: {
+                                family: "'DM Sans', sans-serif",
+                                size: 12
+                            },
                             padding: 12,
                             cornerRadius: 10,
                             displayColors: true
@@ -193,7 +197,10 @@
                                 display: false
                             },
                             ticks: {
-                                font: { family: "'DM Sans', sans-serif", size: 11 },
+                                font: {
+                                    family: "'DM Sans', sans-serif",
+                                    size: 11
+                                },
                                 color: '#64748b'
                             }
                         },
@@ -203,7 +210,10 @@
                                 color: 'rgba(35, 107, 56, 0.08)'
                             },
                             ticks: {
-                                font: { family: "'DM Sans', sans-serif", size: 11 },
+                                font: {
+                                    family: "'DM Sans', sans-serif",
+                                    size: 11
+                                },
                                 color: '#64748b',
                                 precision: 0
                             }

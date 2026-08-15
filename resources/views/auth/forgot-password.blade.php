@@ -172,7 +172,8 @@
                     <i class="fa-solid fa-key"></i>
                 </div>
                 <h1>Lupa Password?</h1>
-                <p>Masukkan alamat email akun admin Anda. Kami akan mengirikan tautan reset password ke email tersebut.</p>
+                <p>Masukkan alamat email akun admin Anda. Kami akan mengirikan tautan reset password ke email tersebut.
+                </p>
             </div>
 
             @if (session('status'))
@@ -183,7 +184,8 @@
 
             @if ($errors->any())
                 <div class="alert-error">
-                    <strong class="block mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Permintaan Gagal:</strong>
+                    <strong class="block mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Permintaan
+                        Gagal:</strong>
                     <ul style="margin: 0; padding-left: 18px;">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -199,7 +201,8 @@
                     <label for="email">Alamat Email Admin</label>
                     <div class="input-group">
                         <i class="fa-solid fa-envelope input-icon"></i>
-                        <input id="email" class="auth-input" type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="faqiharif4@gmail.com">
+                        <input id="email" class="auth-input" type="email" name="email"
+                            value="{{ old('email') }}" required autofocus>
                     </div>
                 </div>
 
