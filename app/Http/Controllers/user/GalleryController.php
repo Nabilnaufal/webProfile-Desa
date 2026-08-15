@@ -9,7 +9,8 @@ class GalleryController extends Controller
 {
     public function index()
     {
-        $data = gallery::all();
+        $data = gallery::query();
+        $data = $data->paginate(10)->withQueryString();
 
         return view('gallery', compact('data'));
     }

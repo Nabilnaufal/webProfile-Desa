@@ -13,7 +13,7 @@
         <div class="container">
             <div class="kicker">
                 Mari terhubung</div>
-            <h1>Kontak Desa Sukamaju</h1>
+            <h1>Kontak {{ $data_desa->nama_desa }}</h1>
             <p>Kami siap mendengar, membantu, dan tumbuh bersama warga.</p>
         </div>
     </section>
@@ -24,23 +24,39 @@
                 <div class="kicker">
                     Kirim pesan</div>
                 <h2>Bagaimana kami bisa membantu?</h2>
-                <form class="mt-6">
+                @if (session('success'))
+                    <div class="mb-5 p-4 rounded-xl text-emerald-800 bg-emerald-50 border border-emerald-200 text-sm font-medium flex items-center gap-3">
+                        <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>
+                        <span>{{ session('success') }}</span>
+                    </div>
+                @endif
+
+                <form class="mt-6" action="{{ route('contact.store') }}" method="POST">
+                    @csrf
                     <div class="form-grid grid grid-cols-1 min-[641px]:grid-cols-2 gap-3.5 min-[641px]:gap-4.5">
                         <div class="form-field">
                             <label class="label" for="name">Nama lengkap</label>
-                            <input class="input" id="name" required>
+                            <input class="input" id="name" name="nama" value="{{ old('nama') }}" required>
+                            @error('nama')
+                                <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div class="form-field">
                             <label class="label" for="email">Email</label>
-                            <input class="input" id="email" type="email" required>
+                            <input class="input" id="email" type="email" name="email" value="{{ old('email') }}" required>
+                            @error('email')
+                                <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div class="form-field full col-span-full">
                             <label class="label" for="message">Pesan</label>
-                            <textarea class="textarea" id="message">
-                </textarea>
+                            <textarea class="textarea" id="message" name="pesan" required>{{ old('pesan') }}</textarea>
+                            @error('pesan')
+                                <span class="text-xs text-red-500 mt-1 block">{{ $message }}</span>
+                            @enderror
                         </div>
                     </div>
-                    <button class="btn mt-5" type="button" data-demo-toast>Kirim pesan</button>
+                    <button class="btn mt-5" type="submit">Kirim pesan</button>
                 </form>
             </div>
             <aside data-aos="fade-left" class="sidebar sticky top-28 self-start max-[960px]:static">
@@ -60,7 +76,9 @@
                     </p>
                 </div>
                 <div class="map mt-5" data-aos="zoom-in">
-                    Placeholder Google Maps</div>
+                    <a href="https://maps.app.goo.gl/VC4ghhyhDdp3YJbQ6"> <img src="{{ asset('images/kantor_desa.jpeg') }}"
+                            class="map" alt=""></a>
+                </div>
             </aside>
         </div>
     </section>

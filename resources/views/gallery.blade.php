@@ -76,9 +76,13 @@
                         </figcaption>
                     </figure>
                 @endforeach
-
-
             </div>
+            {{-- Pagination --}}
+            @if (isset($data) && $data->hasPages())
+                <div class="mt-12">
+                    {{ $data->links() }}
+                </div>
+            @endif
         </div>
     </section>
 @endsection

@@ -126,39 +126,20 @@
                 <a class="btn ghost" href="{{ route('news') }}">Baca Semua Berita</a>
             </div>
             <div class="grid grid-3 gap-4.5 min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-3">
-                <a data-aos="fade-up" class="card news-card" href="{{ route('news.detail') }}">
-                    <div
-                        class="media relative h-[215px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84] [&_img]:transition-[transform,filter] [&_img]:duration-[420ms] [&_img]:ease-[ease] [&_.badge]:absolute [&_.badge]:left-4 [&_.badge]:top-4 [&_.badge]:bg-[rgba(8,24,18,0.72)] [&_.badge]:backdrop-blur-xl">
-                        <img src="https://placehold.co/700x480/c9e4cc/1b4332?text=Musyawarah+Desa" alt="Musyawarah Desa" />
-                        <span class="badge">12 Juni 2024</span>
-                    </div>
-                    <div class="card-body p-(--panel-padding)">
-                        <h3>Musyawarah Desa dorong ketahanan pangan</h3>
-                        <p class="mt-2.5">Warga menyusun agenda kolaborasi untuk musim tanam berikutnya.</p>
-                    </div>
-                </a>
-                <a data-aos="fade-up" class="card news-card" href="{{ route('news.detail') }}">
-                    <div
-                        class="media relative h-[215px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84] [&_img]:transition-[transform,filter] [&_img]:duration-[420ms] [&_img]:ease-[ease] [&_.badge]:absolute [&_.badge]:left-4 [&_.badge]:top-4 [&_.badge]:bg-[rgba(8,24,18,0.72)] [&_.badge]:backdrop-blur-xl">
-                        <img src="https://placehold.co/700x480/dde7c7/1b4332?text=Pasar+Warga" alt="Pasar warga" />
-                        <span class="badge">08 Juni 2024</span>
-                    </div>
-                    <div class="card-body p-(--panel-padding)">
-                        <h3>Pasar Minggu hadirkan produk terbaik lokal</h3>
-                        <p class="mt-2.5">Ruang temu baru bagi pelaku usaha dan keluarga.</p>
-                    </div>
-                </a>
-                <a data-aos="fade-up" class="card news-card" href="{{ route('news.detail') }}">
-                    <div
-                        class="media relative h-[215px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84] [&_img]:transition-[transform,filter] [&_img]:duration-[420ms] [&_img]:ease-[ease] [&_.badge]:absolute [&_.badge]:left-4 [&_.badge]:top-4 [&_.badge]:bg-[rgba(8,24,18,0.72)] [&_.badge]:backdrop-blur-xl">
-                        <img src="https://placehold.co/700x480/e9d6c5/1b4332?text=Pemuda+Desa" alt="Pemuda Desa" />
-                        <span class="badge">02 Juni 2024</span>
-                    </div>
-                    <div class="card-body p-(--panel-padding)">
-                        <h3>Pemuda Sukamaju belajar pemasaran digital</h3>
-                        <p class="mt-2.5">Pelatihan dibuka untuk memperluas jangkauan produk desa.</p>
-                    </div>
-                </a>
+                @foreach ($news as $item)
+                    <a data-aos="fade-up" class="card news-card" href="{{ route('news.show', $item) }}">
+                        <div
+                            class="media relative h-[215px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84] [&_img]:transition-[transform,filter] [&_img]:duration-[420ms] [&_img]:ease-[ease] [&_.badge]:absolute [&_.badge]:left-4 [&_.badge]:top-4 [&_.badge]:bg-[rgba(8,24,18,0.72)] [&_.badge]:backdrop-blur-xl">
+                            <img src="{{ asset('images/' . $item->foto) }}" alt="Musyawarah Desa" />
+                            <span class="badge">{{ $item->tanggal_publikasi }}</span>
+                        </div>
+                        <div class="card-body p-(--panel-padding)">
+                            <h3>{{ $item->judul }}</h3>
+                            <p class="mt-2.5">{{ $item->ringkasan }}</p>
+                        </div>
+                    </a>
+                @endforeach
+
             </div>
         </div>
     </section>

@@ -4,13 +4,14 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Pemerintahan;
+use App\Services\ImageService;
 use Illuminate\Http\Request;
 
 class PemerintahanController extends Controller
 {
     public function index()
     {
-        $kabinet = Pemerintahan::all();
+        $kabinet = Pemerintahan::getSorted();
 
         return view('admin.government', compact('kabinet'));
     }
@@ -20,20 +21,13 @@ class PemerintahanController extends Controller
         $validated = $request->validate([
             'nama_lengkap' => 'required|string|max:255',
             'jabatan' => 'required|string|max:255',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp',
             'deskripsi_tugas' => 'required',
-
         ]);
 
-        // handle upload ke public
+        // handle upload & konversi ke webp
         if ($request->hasFile('foto')) {
-            $file = $request->file('foto');
-
-            $filename = time().'_'.$file->getClientOriginalName();
-
-            $file->move(public_path('images'), $filename);
-
-            $validated['foto'] = $filename;
+            $validated['foto'] = ImageService::convertAndSave($request->file('foto'));
         }
 
         Pemerintahan::create($validated);
@@ -53,25 +47,12 @@ class PemerintahanController extends Controller
         $validated = $request->validate([
             'nama_lengkap' => 'required|string|max:255',
             'jabatan' => 'required|string|max:255',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp',
             'deskripsi_tugas' => 'required',
         ]);
 
         if ($request->hasFile('foto')) {
-
-            // Hapus foto lama
-            if ($pemerintahan->foto && file_exists(public_path('images/'.$pemerintahan->foto))) {
-                unlink(public_path('images/'.$pemerintahan->foto));
-            }
-
-            // Upload foto baru
-            $file = $request->file('foto');
-
-            $filename = time().'_'.$file->getClientOriginalName();
-
-            $file->move(public_path('images'), $filename);
-
-            $validated['foto'] = $filename;
+            $validated['foto'] = ImageService::convertAndSave($request->file('foto'), $pemerintahan->foto);
         }
 
         $pemerintahan->update($validated);
@@ -83,6 +64,7 @@ class PemerintahanController extends Controller
 
     public function destroy(Pemerintahan $pemerintahan)
     {
+        ImageService::delete($pemerintahan->foto);
         $pemerintahan->delete();
 
         return redirect()->route('admin.government.index')

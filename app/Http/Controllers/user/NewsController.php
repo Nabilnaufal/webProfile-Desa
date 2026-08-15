@@ -9,7 +9,8 @@ class NewsController extends Controller
 {
     public function index()
     {
-        $data = news::all();
+        $data = news::query();
+        $data = $data->paginate(10)->withQueryString();
 
         return view('news', compact('data'));
     }

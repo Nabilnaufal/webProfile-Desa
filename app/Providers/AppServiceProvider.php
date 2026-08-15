@@ -22,7 +22,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('*', function ($view) {
-            $view->with('appSettings', Setting::first());
+            static $appSettings = null;
+
+            if ($appSettings === null) {
+                $appSettings = Setting::first();
+            }
+
+            $view->with('appSettings', $appSettings);
         });
     }
 }

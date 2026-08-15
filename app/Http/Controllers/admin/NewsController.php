@@ -4,39 +4,33 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\news;
+use App\Services\ImageService;
 use Illuminate\Http\Request;
 
 class NewsController extends Controller
 {
     public function index()
     {
-        $data = news::all();
+        $data = news::query();
+        $data = $data->paginate(10)->withQueryString();
 
         return view('admin.news', compact('data'));
     }
 
     public function store(Request $request)
     {
-
         $validated = $request->validate([
             'judul' => 'required|string|max:255',
             'tanggal_publikasi' => 'required',
             'penulis' => 'required|string|max:255',
             'ringkasan' => 'required|string|max:255',
             'isi' => 'required|string|max:255',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png',
-
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp',
         ]);
 
-        // handle upload ke public
+        // handle upload & konversi ke webp
         if ($request->hasFile('foto')) {
-            $file = $request->file('foto');
-
-            $filename = time().'_'.$file->getClientOriginalName();
-
-            $file->move(public_path('images'), $filename);
-
-            $validated['foto'] = $filename;
+            $validated['foto'] = ImageService::convertAndSave($request->file('foto'));
         }
 
         news::create($validated);
@@ -59,24 +53,11 @@ class NewsController extends Controller
             'penulis' => 'required|string|max:255',
             'ringkasan' => 'required|string|max:255',
             'isi' => 'required|string|max:255',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp',
         ]);
 
         if ($request->hasFile('foto')) {
-
-            // Hapus foto lama
-            if ($news->foto && file_exists(public_path('images/'.$news->foto))) {
-                unlink(public_path('images/'.$news->foto));
-            }
-
-            // Upload foto baru
-            $file = $request->file('foto');
-
-            $filename = time().'_'.$file->getClientOriginalName();
-
-            $file->move(public_path('images'), $filename);
-
-            $validated['foto'] = $filename;
+            $validated['foto'] = ImageService::convertAndSave($request->file('foto'), $news->foto);
         }
 
         $news->update($validated);
@@ -88,6 +69,7 @@ class NewsController extends Controller
 
     public function destroy(news $news)
     {
+        ImageService::delete($news->foto);
         $news->delete();
 
         return redirect()->route('admin.news')

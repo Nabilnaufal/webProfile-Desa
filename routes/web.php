@@ -1,10 +1,13 @@
 <?php
 
+use App\Http\Controllers\admin\ContactController as AdminContactController;
+use App\Http\Controllers\admin\DashboardController;
 use App\Http\Controllers\admin\GalleryController;
 use App\Http\Controllers\admin\NewsController;
 use App\Http\Controllers\admin\PemerintahanController;
 use App\Http\Controllers\admin\ProfilDesaController;
 use App\Http\Controllers\admin\SettingController;
+use App\Http\Controllers\user\ContactController;
 use App\Http\Controllers\user\GalleryController as UserGalleryController;
 use App\Http\Controllers\user\HomeController;
 use App\Http\Controllers\user\NewsController as UserNewsController;
@@ -18,11 +21,12 @@ Route::get('/pemerintahan', [UserPemerintahanController::class, 'index'])->name(
 Route::get('/berita', [UserNewsController::class, 'index'])->name('news');
 Route::get('/berita/{news}/show', [UserNewsController::class, 'show'])->name('news.show');
 Route::get('/galeri', [UserGalleryController::class, 'index'])->name('gallery');
-Route::view('/kontak', 'contact')->name('contact');
+Route::get('/kontak', [ContactController::class, 'index'])->name('contact');
+Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:5,1');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     /* ==== dashboard ===== */
-    Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     /* ==== Profile ===== */
     Route::get('/profile', [ProfilDesaController::class, 'index'])->name('profile.index');
@@ -51,6 +55,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/gallery/{gallery}/edit', [GalleryController::class, 'edit'])->name('gallery.edit');
     Route::put('/gallery/{gallery}', [GalleryController::class, 'update'])->name('gallery.update');
     Route::view('/gallery/form', 'admin.gallery-form')->name('gallery.form');
+
+    /* ==== contacts / messages ===== */
+    Route::get('/contacts', [AdminContactController::class, 'index'])->name('contact.index');
+    Route::delete('/contacts/{contact}', [AdminContactController::class, 'destroy'])->name('contact.destroy');
 
     /* ==== users ===== */
     Route::view('/users', 'admin.users')->name('users');

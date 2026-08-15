@@ -52,6 +52,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" title="Hapus Data"
+                                    onclick="if(confirm('Hapus foto ini?')) this.closest('figure').remove()"
                                     class="font-semibold text-red-600 hover:text-red-800 hover:underline flex items-center gap-1">
                                     <i class="fa-solid fa-trash"></i> Hapus
                                 </button>
@@ -62,4 +63,11 @@
             @endforeach
         </div>
     </div>
+    {{-- Pagination --}}
+    @if (isset($data) && $data->hasPages())
+        <div class="mt-12">
+            {{ $data->links() }}
+        </div>
+    @endif
+
 @endsection

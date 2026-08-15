@@ -9,7 +9,7 @@ class PemerintahanController extends Controller
 {
     public function index()
     {
-        $kabinet = Pemerintahan::all();
+        $kabinet = Pemerintahan::getSorted();
 
         return view('government', compact('kabinet'));
     }

@@ -26,7 +26,6 @@
                 <div
                     class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-5.5 max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full">
                     <a class="btn ghost" href="{{ route('news') }}">← Kembali ke berita</a>
-                    <button class="btn" data-demo-toast>Bagikan artikel</button>
                 </div>
             </article>
             <aside data-aos="fade-left" class="sidebar sticky top-28 self-start max-[960px]:static">

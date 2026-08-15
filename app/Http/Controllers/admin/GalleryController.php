@@ -4,13 +4,15 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\gallery;
+use App\Services\ImageService;
 use Illuminate\Http\Request;
 
 class GalleryController extends Controller
 {
     public function index()
     {
-        $data = gallery::all();
+        $data = gallery::query();
+        $data = $data->paginate(10)->withQueryString();
 
         return view('admin.gallery', compact('data'));
     }
@@ -21,20 +23,13 @@ class GalleryController extends Controller
             'judul' => 'required|string|max:255',
             'kategori' => 'required',
             'tanggal_kegiatan' => 'required',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp',
             'caption' => 'required',
-
         ]);
 
-        // handle upload ke public
+        // handle upload & konversi ke webp
         if ($request->hasFile('foto')) {
-            $file = $request->file('foto');
-
-            $filename = time().'_'.$file->getClientOriginalName();
-
-            $file->move(public_path('images'), $filename);
-
-            $validated['foto'] = $filename;
+            $validated['foto'] = ImageService::convertAndSave($request->file('foto'));
         }
 
         gallery::create($validated);
@@ -55,25 +50,12 @@ class GalleryController extends Controller
             'judul' => 'required|string|max:255',
             'kategori' => 'required',
             'tanggal_kegiatan' => 'required',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp',
             'caption' => 'required',
         ]);
 
         if ($request->hasFile('foto')) {
-
-            // Hapus foto lama
-            if ($gallery->foto && file_exists(public_path('images/'.$gallery->foto))) {
-                unlink(public_path('images/'.$gallery->foto));
-            }
-
-            // Upload foto baru
-            $file = $request->file('foto');
-
-            $filename = time().'_'.$file->getClientOriginalName();
-
-            $file->move(public_path('images'), $filename);
-
-            $validated['foto'] = $filename;
+            $validated['foto'] = ImageService::convertAndSave($request->file('foto'), $gallery->foto);
         }
 
         $gallery->update($validated);
@@ -85,7 +67,7 @@ class GalleryController extends Controller
 
     public function destroy(gallery $gallery)
     {
-
+        ImageService::delete($gallery->foto);
         $gallery->delete();
 
         return redirect()->route('admin.gallery')

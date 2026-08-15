@@ -5,7 +5,7 @@
 <aside class="admin-sidebar">
     <a class="brand" href="{{ route('admin.dashboard') }}">
         <span class="brand-mark">DS</span>
-        <span>Desa Sukamaju<small>Panel Admin</small></span>
+        <span>{{ $appSettings->nama_desa }}</span>
     </a>
     <nav class="admin-nav">
         <a @class(['active' => $activePage === 'dashboard']) href="{{ route('admin.dashboard') }}"><i
@@ -18,6 +18,8 @@
                 class="fa-solid fa-newspaper fa-fw mr-2"></i>Berita</a>
         <a @class(['active' => $activePage === 'gallery']) href="{{ route('admin.gallery') }}"><i
                 class="fa-solid fa-images fa-fw mr-2"></i>Galeri</a>
+        <a @class(['active' => $activePage === 'contact']) href="{{ route('admin.contact.index') }}"><i
+                class="fa-solid fa-envelope fa-fw mr-2"></i>Pesan Masuk</a>
         {{-- <a @class(['active' => $activePage === 'users']) href="{{ route('admin.users') }}"><i --}}
         {{--        class="fa-solid fa-users fa-fw mr-2"></i>Users</a> --}}
         <a @class(['active' => $activePage === 'settings']) href="{{ route('admin.settings.index') }}"><i

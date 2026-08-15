@@ -25,7 +25,7 @@
                     <div class="card">
                         <div
                             class="media relative h-[350px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84] [&_img]:transition-[transform,filter] [&_img]:duration-[420ms] [&_img]:ease-[ease] [&_.badge]:absolute [&_.badge]:left-4 [&_.badge]:top-4 [&_.badge]:bg-[rgba(8,24,18,0.72)] [&_.badge]:backdrop-blur-xl">
-                            <img src="{{ asset('images/' . $item->foto) }}" alt="Budi Santoso" />
+                            <img src="{{ asset('images/' . $item->foto) }}" alt="{{ $item->nama_lengkap }}" />
                         </div>
                         <div class="card-body p-(--panel-padding)">
                             <h3>{{ $item->nama_lengkap }}</h3>

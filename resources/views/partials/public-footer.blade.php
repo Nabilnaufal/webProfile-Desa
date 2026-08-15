@@ -7,7 +7,7 @@
         @if ($type === 'compact')
             <div
                 class="footer-bottom mt-0! flex justify-between gap-5 pt-5 mt-10.5 border-t border-white/12 text-[0.82rem] max-[640px]:block max-[640px]:mt-7 max-[640px]:[&_p+p]:mt-2">
-                <p>© 2024 Pemerintah Desa Sukamaju.</p>
+                <p>© 2026 Pemerintah {{ $appSettings->nama_desa }}</p>
                 <p><a href="{{ $link ?? route('home') }}">{{ $label ?? 'Kembali ke beranda' }}</a></p>
             </div>
         @elseif ($type === 'simple')
@@ -43,7 +43,7 @@
             </div>
             <div
                 class="footer-bottom flex justify-between gap-5 pt-5 mt-10.5 border-t border-white/12 text-[0.82rem] max-[640px]:block max-[640px]:mt-7 max-[640px]:[&_p+p]:mt-2">
-                <p>© 2026 Pemerintah Desa Sukamaju.</p>
+                <p>© 2026 Pemerintah {{ $appSettings->nama_desa }}</p>
                 <p>Website Profil Desa</p>
             </div>
 
