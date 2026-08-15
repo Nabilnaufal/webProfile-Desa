@@ -26,13 +26,15 @@
                 class="fa-solid fa-gear fa-fw mr-2"></i>Settings</a>
     </nav>
     <div class="mt-6 mx-2.5 space-y-2.5">
-        <a class="btn light w-full inline-flex items-center justify-center gap-2" href="{{ route('home') }}" target="_blank">
+        <a class="btn light w-full inline-flex items-center justify-center gap-2" href="{{ route('home') }}"
+            target="_blank">
             <i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat website
         </a>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" class="btn ghost w-full inline-flex items-center justify-center gap-2 text-red-600 hover:text-red-700 hover:bg-red-50 border border-red-200">
-                <i class="fa-solid fa-right-from-bracket text-red-500"></i> Keluar / Logout
+            <button type="submit"
+                class="btn ghost w-full inline-flex items-center justify-center mt-3 gap-2 text-red-600 hover:text-red-700 hover:bg-red-50 border border-red-200">
+                <i class="fa-solid fa-right-from-bracket text-red-500"></i> Logout
             </button>
         </form>
     </div>
