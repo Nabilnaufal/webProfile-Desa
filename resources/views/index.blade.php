@@ -4,22 +4,70 @@
 @section('active', 'home')
 
 @section('content')
-    <section class="hero video-hero">
-        <!-- Ganti .video-placeholder ini dengan iframe YouTube saat video sudah siap. -->
-        <div class="video-placeholder" aria-hidden="true">
-        </div>
-        <div class="container hero-content" data-aos="fade-up">
+    <section class="hero video-hero overflow-hidden relative min-h-[500px]">
+        {{-- YouTube Background Video --}}
+        <iframe class="absolute inset-0 w-full h-full object-cover scale-150 pointer-events-none"
+                src="https://www.youtube.com/embed/sh7ri8gygg8?autoplay=1&mute=1&loop=1&playlist=sh7ri8gygg8&controls=0&showinfo=0&rel=0&enablejsapi=1"
+                title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+
+        <div class="video-placeholder" aria-hidden="true"></div>
+
+        <div class="container hero-content relative z-10" data-aos="fade-up">
             <span class="eyebrow">Selamat datang di website resmi</span>
             <h1>{{ $nama_desa }}</h1>
             <div
                 class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-5.5 max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full">
-                <a class="btn secondary play-cta" href="#">
+                <button type="button" class="btn secondary play-cta cursor-pointer flex items-center gap-2" onclick="openVideoModal()">
                     <span class="play-icon">▶</span>
                     <span>Putar Video Profil</span>
-                </a>
+                </button>
             </div>
         </div>
     </section>
+
+    {{-- Modal Video Profil YouTube --}}
+    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+        <div class="relative w-full max-w-4xl rounded-2xl bg-slate-950 overflow-hidden shadow-2xl border border-white/20">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900 border-b border-white/10 text-white">
+                <span class="text-sm font-extrabold flex items-center gap-2">
+                    <i class="fa-solid fa-circle-play text-emerald-400"></i> Video Profil {{ $nama_desa }}
+                </span>
+                <button type="button" onclick="closeVideoModal()" class="text-slate-400 hover:text-white text-2xl font-bold px-2 py-0.5 leading-none transition-colors">&times;</button>
+            </div>
+            <div class="relative aspect-video w-full bg-black">
+                <iframe id="modalYoutubeIframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    @push('scripts')
+    <script>
+    function openVideoModal() {
+        const modal = document.getElementById('videoModal');
+        const iframe = document.getElementById('modalYoutubeIframe');
+        iframe.src = "https://www.youtube.com/embed/sh7ri8gygg8?autoplay=1&rel=0";
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+        const modal = document.getElementById('videoModal');
+        const iframe = document.getElementById('modalYoutubeIframe');
+        iframe.src = "";
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+    }
+
+    document.getElementById('videoModal')?.addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeVideoModal();
+        }
+    });
+    </script>
+    @endpush
     <section class="section py-24 max-[640px]:py-13">
         <div
             class="container split grid grid-cols-1 min-[961px]:grid-cols-[1.05fr_0.95fr] gap-7 min-[641px]:gap-14 items-center">

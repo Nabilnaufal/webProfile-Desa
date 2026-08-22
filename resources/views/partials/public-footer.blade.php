@@ -38,6 +38,7 @@
                     <ul>
                         <li><a href="{{ route('contact') }}">(0265) 123-456</a></li>
                         <li><a href="mailto:halo@desasukamaju.id">halo@desamarindal2.id</a></li>
+                        <li><a href="{{ route('admin.dashboard') }}">Login Admin</a></li>
                     </ul>
                 </div>
             </div>
@@ -78,9 +79,9 @@
                 <div>
                     <h3>Terhubung</h3>
                     <ul>
-                        <li><a href="{{ route('contact') }}">(0265) 123-456</a></li>
                         <li><a href="mailto:halo@desasukamaju.id">halo@desamarindal2.id</a></li>
-                        <li><a href="{{ route('contact') }}">Contact</a></li>
+                        <li><a href="{{ route('contact') }}">Kontak Kami</a></li>
+                        <li><a href="{{ route('admin.dashboard') }}">Login Admin</a></li>
                     </ul>
                 </div>
             </div>

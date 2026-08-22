@@ -18,7 +18,6 @@
             <a @class(['active' => $activePage === 'contact']) href="{{ route('contact') }}">Kontak</a>
             <a href="#">Unit Desa & UMKM</a>
         </nav>
-        <a class="btn" href="{{ route('admin.dashboard') }}">Login Admin</a>
         <button class="menu-btn" data-menu aria-expanded="false" aria-controls="mobile-nav"
             aria-label="Buka menu">☰</button>
     </div>
@@ -30,6 +29,5 @@
         <a href="{{ route('gallery') }}">Galeri</a>
         <a href="{{ route('contact') }}">Kontak</a>
         <a href="#">Unit Desa & UMKM</a>
-        <a href="{{ route('admin.dashboard') }}">Login Admin</a>
     </nav>
 </header>
