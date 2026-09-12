@@ -13,14 +13,13 @@ class TrackVisitor
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);
 
-        // Track GET requests for public pages (excluding admin panel, api, assets, ajax)
-        if ($request->isMethod('GET') && !$request->is('admin*') && !$request->is('api*') && !$request->ajax()) {
+        if ($request->isMethod('GET') && ! $request->is('admin*') && ! $request->is('api*') && ! $request->ajax()) {
             try {
                 $ip = $request->ip() ?: '127.0.0.1';
                 $today = Carbon::today()->toDateString();

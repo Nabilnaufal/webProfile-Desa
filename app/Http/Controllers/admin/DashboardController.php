@@ -27,12 +27,7 @@ class DashboardController extends Controller
             ->whereMonth('visit_date', Carbon::now()->month)
             ->count();
 
-        // Total Halaman dilihat (hits) bulan ini
-        $totalHitsBulanIni = Visitor::whereYear('visit_date', Carbon::now()->year)
-            ->whereMonth('visit_date', Carbon::now()->month)
-            ->sum('hits');
-
-        // Data Grafik 14 Hari Terakhir (Dioptimalkan dalam 1 query tunggal)
+        // Data Grafik 14 Hari Terakhir
         $startDate = Carbon::now()->subDays(13)->toDateString();
         $endDate = Carbon::now()->toDateString();
 
@@ -66,7 +61,7 @@ class DashboardController extends Controller
         $persentasePertumbuhan = 0;
         if ($lastMonthVisitors > 0) {
             $persentasePertumbuhan = round((($pengunjungBulanIni - $lastMonthVisitors) / $lastMonthVisitors) * 100, 1);
-        } else if ($pengunjungBulanIni > 0) {
+        } elseif ($pengunjungBulanIni > 0) {
             $persentasePertumbuhan = 100;
         }
 
@@ -76,7 +71,7 @@ class DashboardController extends Controller
             'total_kabinet',
             'totalPesanBulanIni',
             'pengunjungBulanIni',
-            'totalHitsBulanIni',
+            /* 'totalHitsBulanIni', */
             'chartLabels',
             'chartVisitors',
             'chartPageviews',
