@@ -103,6 +103,32 @@
             </div>
         </div>
     </section>
+    <section id="kabinet" class="section soft py-24 max-[640px]:py-13">
+        <div class="container">
+            <div class="section-header mb-8.5 max-[640px]:mb-6" data-aos="fade-up">
+                <div class="kicker">Kabinet</div>
+                <h2>Perangkat Desa Marindal 2.</h2>
+                <p class="mt-3.5 max-w-[620px]">Susunan perangkat desa yang bekerja bersama untuk melayani warga.</p>
+            </div>
+            <div
+                class="grid grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-4 gap-4.5 min-w-0 max-[640px]:gap-3.5">
+                @forelse ($kabinet as $item)
+                    <div class="card" data-aos="fade-up">
+                        <div
+                            class="media relative h-[350px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84]">
+                            <img src="{{ asset('images/' . $item->foto) }}" alt="{{ $item->nama_lengkap }}">
+                        </div>
+                        <div class="card-body p-(--panel-padding)">
+                            <h3>{{ $item->nama_lengkap }}</h3>
+                            <p class="meta">{{ $item->jabatan }}</p>
+                        </div>
+                    </div>
+                @empty
+                    <p class="text-(--muted)">Data kabinet belum tersedia.</p>
+                @endforelse
+            </div>
+        </div>
+    </section>
     <section class="section tight py-16.5 max-[640px]:py-10.5">
         <div class="container">
             <div class="cta" data-aos="fade-up">
@@ -111,10 +137,6 @@
                 <h2>Kolaborasi dalam satu arah.</h2>
                 <p class="mt-3.5">Kepala desa, perangkat, BPD, dan lembaga kemasyarakatan bekerja bersama dalam pelayanan
                     warga.</p>
-                <div
-                    class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-5.5 max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full">
-                    <a class="btn secondary" href="{{ route('government') }}">Lihat Pemerintahan</a>
-                </div>
             </div>
         </div>
     </section>

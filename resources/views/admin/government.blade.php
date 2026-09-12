@@ -7,7 +7,7 @@
     @include('partials.admin-topbar-back', [
         'backUrl' => route('admin.dashboard'),
         'backLabel' => '← Dashboard',
-        'title' => 'Pemerintahan',
+        'title' => 'Kabinet Desa',
     ])
 @endsection
 
@@ -18,7 +18,7 @@
             <div>
                 <div class="kicker">
                     Perangkat desa</div>
-                <h1>Pemerintahan</h1>
+                <h1>Kabinet</h1>
             </div>
             <a class="btn" href="{{ route('admin.government.form') }}">+ Tambah perangkat</a>
         </div>

@@ -12,7 +12,8 @@ class ProfilDesaController extends Controller
     {
         $data = ProfilDesa::first();
         $kepala_desa = Pemerintahan::where('jabatan', 'kepala desa')->first();
+        $kabinet = Pemerintahan::getSorted();
 
-        return view('profile', compact('data', 'kepala_desa'));
+        return view('profile', compact('data', 'kepala_desa', 'kabinet'));
     }
 }
