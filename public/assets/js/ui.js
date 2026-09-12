@@ -92,6 +92,59 @@ document.addEventListener("DOMContentLoaded", () => {
     top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 
+  // Live preview untuk input file dengan atribut data-preview.
+  $$('input[type="file"][data-preview]').forEach((input) => {
+    const image = $(input.dataset.preview);
+    const placeholder = input.dataset.placeholder ? $(input.dataset.placeholder) : null;
+    const maxFileSize = Number(input.dataset.maxSize || 2 * 1024 * 1024);
+
+    if (!image) return;
+
+    const resetPreview = () => {
+      if (image.dataset.hasExisting === "true" && image.dataset.existingSrc) {
+        image.src = image.dataset.existingSrc;
+        image.classList.remove("hidden");
+        placeholder?.classList.add("hidden");
+      } else {
+        image.src = "";
+        image.classList.add("hidden");
+        placeholder?.classList.remove("hidden");
+      }
+    };
+
+    input.addEventListener("change", () => {
+      const file = input.files?.[0];
+
+      if (!file) {
+        resetPreview();
+        return;
+      }
+
+      if (!file.type.startsWith("image/")) {
+        window.alert("Format file tidak didukung. Silakan pilih gambar.");
+        input.value = "";
+        resetPreview();
+        return;
+      }
+
+      if (file.size > maxFileSize) {
+        const maxSizeInMb = maxFileSize / (1024 * 1024);
+        window.alert(`Ukuran foto terlalu besar. Maksimal ukuran adalah ${maxSizeInMb} MB.`);
+        input.value = "";
+        resetPreview();
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        image.src = event.target.result;
+        image.classList.remove("hidden");
+        placeholder?.classList.add("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
   $$("[data-carousel]").forEach((carousel) => {
     const slides = $$("[data-carousel-slide]", carousel);
     const dots = $$("[data-carousel-dot]", carousel);
