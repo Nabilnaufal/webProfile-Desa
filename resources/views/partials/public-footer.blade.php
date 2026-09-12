@@ -1,5 +1,10 @@
 @php
     $type = $type ?? 'full';
+    $socialLinks = array_values(array_filter([
+        ['label' => 'TikTok', 'icon' => 'fa-tiktok', 'url' => $appSettings->tiktok_url],
+        ['label' => 'Facebook', 'icon' => 'fa-facebook-f', 'url' => $appSettings->facebook_url],
+        ['label' => 'Instagram', 'icon' => 'fa-instagram', 'url' => $appSettings->instagram_url],
+    ], fn ($social) => filled($social['url'])));
 @endphp
 
 <footer class="footer">
@@ -15,16 +20,31 @@
                 class="footer-grid grid grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-[1.4fr_1fr_1fr_1fr] gap-6.5 min-[641px]:gap-9.5">
                 <div>
                     <a class="brand" href="{{ route('home') }}">
-                        <span class="brand-mark">DS</span>
+                        @if ($appSettings->logo)
+                            <img class="brand-logo" src="{{ asset('images/' . $appSettings->logo) }}"
+                                alt="Logo {{ $appSettings->nama_desa }}">
+                        @else
+                            <span class="brand-mark">DS</span>
+                        @endif
                         <span>{{ $appSettings->nama_desa }}</span>
                     </a>
                     <p class="mt-4.5">{{ $appSettings->alamat }}</p>
+                    <div class="mt-5 flex items-center gap-2.5">
+                        @foreach ($socialLinks as $social)
+                            <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
+                                aria-label="{{ $social['label'] }} {{ $appSettings->nama_desa }}" title="{{ $social['label'] }}"
+                                class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-white/50 hover:bg-white/10">
+                                <i class="fa-brands {{ $social['icon'] }}" aria-hidden="true"></i>
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
                 <div>
                     <h3>Jelajah</h3>
                     <ul>
                         <li><a href="{{ route('profile') }}">Profil Desa</a></li>
-                        <li><a href="{{ route('government') }}">Pemerintahan</a></li>
+                        <li><a href="{{ route('units.index') }}">Lembaga Desa</a></li>
+                        <li><a href="{{ route('agenda.index') }}">Agenda</a></li>
                     </ul>
                 </div>
                 <div>
@@ -38,7 +58,7 @@
                     <ul>
                         <li><a href="{{ route('contact') }}">(0265) 123-456</a></li>
                         <li><a href="mailto:halo@desasukamaju.id">halo@desamarindal2.id</a></li>
-                        <li><a href="{{ route('admin.dashboard') }}">Login Admin</a></li>
+
                     </ul>
                 </div>
             </div>
@@ -56,16 +76,31 @@
                 class="footer-grid grid grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-[1.4fr_1fr_1fr_1fr] gap-6.5 min-[641px]:gap-9.5">
                 <div>
                     <a class="brand" href="{{ route('home') }}">
-                        <span class="brand-mark">DS</span>
+                        @if ($appSettings->logo)
+                            <img class="brand-logo" src="{{ asset('images/' . $appSettings->logo) }}"
+                                alt="Logo {{ $appSettings->nama_desa }}">
+                        @else
+                            <span class="brand-mark">DS</span>
+                        @endif
                         <span>{{ $appSettings->nama_desa }}<small>Kabupaten Deli Serdang</small></span>
                     </a>
                     <p class="mt-4.5">{{ $appSettings->alamat }}</p>
+                    <div class="mt-5 flex items-center gap-2.5">
+                        @foreach ($socialLinks as $social)
+                            <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
+                                aria-label="{{ $social['label'] }} {{ $appSettings->nama_desa }}" title="{{ $social['label'] }}"
+                                class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-white/50 hover:bg-white/10">
+                                <i class="fa-brands {{ $social['icon'] }}" aria-hidden="true"></i>
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
                 <div>
                     <h3>Jelajah</h3>
                     <ul>
                         <li><a href="{{ route('profile') }}">Profil Desa</a></li>
-                        <li><a href="{{ route('government') }}">Pemerintahan</a></li>
+                        <li><a href="{{ route('units.index') }}">Lembaga Desa</a></li>
+                        <li><a href="{{ route('agenda.index') }}">Agenda</a></li>
                         <li><a href="{{ route('news') }}">Berita</a></li>
                     </ul>
                 </div>
@@ -81,7 +116,7 @@
                     <ul>
                         <li><a href="mailto:halo@desasukamaju.id">halo@desamarindal2.id</a></li>
                         <li><a href="{{ route('contact') }}">Kontak Kami</a></li>
-                        <li><a href="{{ route('admin.dashboard') }}">Login Admin</a></li>
+
                     </ul>
                 </div>
             </div>

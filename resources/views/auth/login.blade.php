@@ -49,6 +49,14 @@
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
+        .login-brand-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
         .login-brand h1 {
             font-size: 1.5rem;
             font-weight: 800;
@@ -221,7 +229,12 @@
     <div class="login-wrapper">
         <div class="login-box">
             <div class="login-brand">
-                <div class="login-brand-mark">DS</div>
+                @if ($appSettings?->logo)
+                    <img class="login-brand-logo" src="{{ asset('images/' . $appSettings->logo) }}"
+                        alt="Logo {{ $appSettings->nama_desa }}">
+                @else
+                    <div class="login-brand-mark">DS</div>
+                @endif
                 <h1>{{ $appSettings->nama_desa ?? 'Desa Marindal 2' }}</h1>
                 <p>Masuk ke Panel Administrasi Website</p>
             </div>
