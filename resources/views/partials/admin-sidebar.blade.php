@@ -4,7 +4,12 @@
 
 <aside class="admin-sidebar">
     <a class="brand" href="{{ route('admin.dashboard') }}">
-        <span class="brand-mark">DS</span>
+        @if ($appSettings->logo)
+            <img class="brand-logo" src="{{ asset('images/' . $appSettings->logo) }}"
+                alt="Logo {{ $appSettings->nama_desa }}">
+        @else
+            <span class="brand-mark">DS</span>
+        @endif
         <span>{{ $appSettings->nama_desa }}</span>
     </a>
     <nav class="admin-nav">
@@ -13,7 +18,11 @@
         <a @class(['active' => $activePage === 'profile']) href="{{ route('admin.profile.index') }}"><i
                 class="fa-solid fa-landmark fa-fw mr-2"></i>Profil Desa</a>
         <a @class(['active' => $activePage === 'government']) href="{{ route('admin.government.index') }}"><i
-                class="fa-solid fa-users-gear fa-fw mr-2"></i>Pemerintahan</a>
+                class="fa-solid fa-users-gear fa-fw mr-2"></i>Susunan Kabinet</a>
+        <a @class(['active' => $activePage === 'units']) href="{{ route('admin.units.index') }}"><i
+                class="fa-solid fa-sitemap fa-fw mr-2"></i>Lembaga Desa</a>
+        <a @class(['active' => $activePage === 'agenda']) href="{{ route('admin.agenda.index') }}"><i
+                class="fa-solid fa-calendar-days fa-fw mr-2"></i>Agenda</a>
         <a @class(['active' => $activePage === 'news']) href="{{ route('admin.news') }}"><i
                 class="fa-solid fa-newspaper fa-fw mr-2"></i>Berita</a>
         <a @class(['active' => $activePage === 'gallery']) href="{{ route('admin.gallery') }}"><i

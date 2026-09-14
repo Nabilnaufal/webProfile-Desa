@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('assets/css/styles.css') }}">
+    <link rel="icon"  href="{{ asset('images/' . $appSettings->logo) }}">
     @stack('styles')
 </head>
 <body class="antialiased selection:bg-sky-300/30 selection:text-white">
