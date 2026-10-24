@@ -29,10 +29,17 @@
                 class="fa-solid fa-images fa-fw mr-2"></i>Galeri</a>
         <a @class(['active' => $activePage === 'contact']) href="{{ route('admin.contact.index') }}"><i
                 class="fa-solid fa-envelope fa-fw mr-2"></i>Pesan Masuk</a>
-        <a @class(['active' => $activePage === 'users']) href="{{ route('admin.users') }}"><i
-                class="fa-solid fa-user-gear fa-fw mr-2"></i>Pengaturan User</a>
-        <a @class(['active' => $activePage === 'settings']) href="{{ route('admin.settings.index') }}"><i
-                class="fa-solid fa-gear fa-fw mr-2"></i>Settings</a>
+        @if (auth()->user()?->isSuperadmin())
+            <a @class(['active' => $activePage === 'users']) href="{{ route('admin.users') }}"><i
+                    class="fa-solid fa-user-gear fa-fw mr-2"></i>Pengaturan User</a>
+            <a @class(['active' => $activePage === 'account-profile']) href="{{ route('admin.account.profile') }}"><i
+                    class="fa-solid fa-user fa-fw mr-2"></i>Profile</a>
+            <a @class(['active' => $activePage === 'settings']) href="{{ route('admin.settings.index') }}"><i
+                    class="fa-solid fa-gear fa-fw mr-2"></i>Site Settings</a>
+        @else
+            <a @class(['active' => $activePage === 'account-profile']) href="{{ route('admin.account.profile') }}"><i
+                    class="fa-solid fa-user fa-fw mr-2"></i>Profile</a>
+        @endif
     </nav>
     <div class="mt-6 mx-2.5 space-y-2.5">
         <a class="btn light w-full inline-flex items-center justify-center gap-2" href="{{ route('home') }}"

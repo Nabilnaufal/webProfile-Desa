@@ -34,7 +34,13 @@ Route::get('/galeri', [UserGalleryController::class, 'index'])->name('gallery');
 Route::get('/kontak', [ContactController::class, 'index'])->name('contact');
 Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:5,1');
 
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified'])->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(function () {
+    /* ==== account profile ===== */
+    Route::get('/account/profile', [AdminUserController::class, 'profile'])->name('account.profile');
+    Route::put('/account/profile', [AdminUserController::class, 'updateProfile'])->name('account.profile.update');
+});
+
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'active', 'verified'])->group(function () {
     /* ==== dashboard ===== */
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -92,14 +98,17 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified'])->group(
     Route::get('/contacts', [AdminContactController::class, 'index'])->name('contact.index');
     Route::delete('/contacts/{contact}', [AdminContactController::class, 'destroy'])->name('contact.destroy');
 
-    /* ==== users / admin account management ===== */
-    Route::get('/users', [AdminUserController::class, 'index'])->name('users');
-    Route::get('/users/edit', [AdminUserController::class, 'edit'])->name('users.edit');
-    Route::put('/users', [AdminUserController::class, 'update'])->name('users.update');
+    Route::middleware('superadmin')->group(function () {
+        /* ==== users / admin account management ===== */
+        Route::get('/users', [AdminUserController::class, 'index'])->name('users');
+        Route::get('/users/create', [AdminUserController::class, 'create'])->name('users.create');
+        Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
+        Route::patch('/users/{user}/status', [AdminUserController::class, 'toggleStatus'])->name('users.status');
 
-    /* ==== settings ===== */
-    Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
-    Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+        /* ==== settings ===== */
+        Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
+        Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
+    });
 });
 
 require __DIR__.'/auth.php';
