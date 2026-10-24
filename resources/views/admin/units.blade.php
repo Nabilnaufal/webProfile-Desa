@@ -79,67 +79,67 @@
                 @endif
             </p>
         @endif
-        <div class="grid grid-cols-1 min-[641px]:grid-cols-2 min-[1024px]:grid-cols-3 gap-5">
+        <div class="card admin-record-panel">
+            <div class="admin-record-grid">
             @foreach ($units as $unit)
-                <div class="card overflow-hidden rounded-2xl border bg-white shadow-sm flex flex-col justify-between transition-all hover:shadow-md"
-                    style="border-color:var(--line)">
-                    <div>
-                        <div class="media relative h-[180px] w-full overflow-hidden bg-emerald-900/10">
-                            <img class="w-full h-full object-cover saturate-[.95] brightness-[.92]"
+                <article class="admin-record-card admin-unit-card">
+                    <div class="admin-record-media">
+                            <img
                                 src="{{ $unit->foto ? asset('images/' . $unit->foto) : 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop' }}"
                                 alt="{{ $unit->nama }}">
-                            <div class="absolute top-3 left-3 flex flex-wrap gap-1">
+                            <div class="admin-record-shade" aria-hidden="true"></div>
+                            <div class="admin-record-badges">
                                 @if ($unit->kategori)
-                                    <span
-                                        class="badge bg-slate-900/80 text-white backdrop-blur-md px-2.5 py-0.5 text-xs font-bold rounded-full border border-white/20">{{ $unit->kategori }}</span>
+                                    <span class="admin-record-badge">{{ $unit->kategori }}</span>
                                 @endif
-                                <span
-                                    class="badge {{ $unit->status === 'Aktif' ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-white' }} px-2.5 py-0.5 text-xs font-bold rounded-full">
+                                <span class="admin-record-badge {{ $unit->status === 'Aktif' ? 'is-active' : 'is-muted' }}">
                                     {{ $unit->status }}
                                 </span>
                             </div>
-                        </div>
-                        <div class="card-body p-5">
-                            <div class="flex items-center justify-between gap-2">
-                                <h3 class="text-lg font-bold" style="color:var(--ink)">{{ $unit->nama }}</h3>
-                                <span class="text-xs text-[var(--muted)] font-mono">#{{ $unit->urutan }}</span>
+                            <div class="admin-record-actions" aria-label="Aksi {{ $unit->nama }}">
+                                <a href="{{ route('admin.units.edit', $unit) }}" title="Edit unit"
+                                    aria-label="Edit {{ $unit->nama }}" class="admin-record-action edit">
+                                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                                </a>
+                                <a href="{{ route('admin.units.members.index', $unit) }}" title="Kelola anggota"
+                                    aria-label="Kelola anggota {{ $unit->nama }}" class="admin-record-action members">
+                                    <i class="fa-solid fa-users" aria-hidden="true"></i>
+                                </a>
+                                <form method="POST" action="{{ route('admin.units.destroy', $unit) }}"
+                                    onsubmit="return confirm('Yakin ingin menghapus unit desa ini?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" title="Hapus unit" aria-label="Hapus {{ $unit->nama }}"
+                                        class="admin-record-action delete">
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                    </button>
+                                </form>
                             </div>
-                            @if ($unit->penanggung_jawab)
-                                <p class="text-xs font-semibold text-[var(--muted)] mt-1.5 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-user-tie text-[var(--primary)]"></i>
-                                    {{ $unit->penanggung_jawab }}
-                                </p>
-                            @endif
-                            @if ($unit->kontak)
-                                <p class="text-xs text-[var(--muted)] mt-1 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-address-book text-[var(--primary)]"></i> {{ $unit->kontak }}
-                                </p>
-                            @endif
-                            <p class="text-sm text-[var(--muted)] mt-3 line-clamp-2 leading-relaxed">
-                                {{ $unit->deskripsi ?: 'Belum ada deskripsi unit desa.' }}</p>
-                        </div>
+                            <div class="admin-record-caption">
+                                <p>Unit Desa <span>#{{ $unit->urutan }}</span></p>
+                                <h3>{{ $unit->nama }}</h3>
+                            </div>
                     </div>
-                    <div class="card-footer p-4 flex flex-wrap items-center justify-between gap-2" style="border-color:var(--line)">
-                        <a class="btn ghost !py-1.5 !px-3 !text-xs flex items-center gap-1.5 font-bold"
-                            href="{{ route('admin.units.edit', $unit) }}">
-                            <i class="fa-solid fa-pen-to-square"></i> Edit
-                        </a>
-                        <a class="btn ghost !py-1.5 !px-3 !text-xs flex items-center gap-1.5 font-bold"
-                            href="{{ route('admin.units.members.index', $unit) }}">
-                            <i class="fa-solid fa-users"></i> Anggota
-                        </a>
-                        <form method="POST" action="{{ route('admin.units.destroy', $unit) }}"
-                            onsubmit="return confirm('Yakin ingin menghapus unit desa ini?');">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn !py-1.5 !px-3 !text-xs flex items-center gap-1.5 font-bold"
-                                style="background:#dc2626;color:#fff" type="submit">
-                                <i class="fa-solid fa-trash-can"></i> Hapus
-                            </button>
-                        </form>
+                    <div class="admin-record-body">
+                        @if ($unit->penanggung_jawab)
+                            <p class="admin-record-meta">
+                                <i class="fa-solid fa-user-tie"></i>
+                                <span>{{ $unit->penanggung_jawab }}</span>
+                            </p>
+                        @endif
+                        @if ($unit->kontak)
+                            <p class="admin-record-meta">
+                                <i class="fa-solid fa-address-book"></i>
+                                <span>{{ $unit->kontak }}</span>
+                            </p>
+                        @endif
+                        <p class="admin-record-description">
+                            {{ $unit->deskripsi ?: 'Belum ada deskripsi unit desa.' }}
+                        </p>
                     </div>
-                </div>
+                </article>
             @endforeach
+            </div>
         </div>
     @endif
 @endsection

@@ -78,84 +78,73 @@
                 @endif
             </p>
         @endif
-        <div class="grid grid-cols-1 min-[641px]:grid-cols-2 min-[1024px]:grid-cols-3 gap-5">
+        <div class="card admin-record-panel">
+            <div class="admin-record-grid">
             @foreach ($agendas as $ag)
-                <div class="rounded-2xl overflow-hidden flex flex-col justify-between bg-white border"
-                    style="border-color:var(--line);box-shadow:0 2px 12px rgba(0,0,0,.06)">
-                    <div>
-                        {{-- Foto / Banner --}}
-                        <div class="relative overflow-hidden bg-slate-900/10" style="height:165px">
-                            <img class="w-full h-full object-cover" style="filter:saturate(.92) brightness(.88)"
+                <article class="admin-record-card admin-agenda-card">
+                    <div class="admin-record-media">
+                            <img
                                 src="{{ $ag->foto ? asset('images/' . $ag->foto) : 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?q=80&w=800&auto=format&fit=crop' }}"
                                 alt="{{ $ag->judul }}">
-
+                            <div class="admin-record-shade" aria-hidden="true"></div>
+                            <div class="admin-record-badges">
                             @if ($ag->kategori)
-                                <span class="absolute text-white text-xs font-bold rounded-full px-2.5 py-1"
-                                    style="top:10px;left:10px;background:rgba(8,24,18,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2)">
+                                <span class="admin-record-badge">
                                     {{ $ag->kategori }}
                                 </span>
                             @endif
+                                <span class="admin-record-badge {{ $ag->status === 'Akan Datang' ? 'is-upcoming' : ($ag->status === 'Berlangsung' ? 'is-live' : ($ag->status === 'Selesai' ? 'is-done' : 'is-cancelled')) }}">
+                                    {{ $ag->status }}
+                                </span>
+                            </div>
+                            <div class="admin-record-actions" aria-label="Aksi {{ $ag->judul }}">
+                                <a href="{{ route('admin.agenda.edit', $ag) }}" title="Edit agenda"
+                                    aria-label="Edit {{ $ag->judul }}" class="admin-record-action edit">
+                                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                                </a>
+                                <form method="POST" action="{{ route('admin.agenda.destroy', $ag) }}"
+                                    onsubmit="return confirm('Hapus agenda ini?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" title="Hapus agenda" aria-label="Hapus {{ $ag->judul }}"
+                                        class="admin-record-action delete">
+                                        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="admin-record-caption">
+                                <p>Agenda Kegiatan</p>
+                                <h3>{{ $ag->judul }}</h3>
+                            </div>
+                    </div>
 
-                            <span
-                                class="absolute text-white text-xs font-bold rounded-full px-2.5 py-1
-                            {{ $ag->status === 'Akan Datang' ? 'bg-emerald-600' : ($ag->status === 'Berlangsung' ? 'bg-blue-600' : ($ag->status === 'Selesai' ? 'bg-slate-600' : 'bg-rose-600')) }}"
-                                style="top:10px;right:10px">
-                                {{ $ag->status }}
-                            </span>
-                        </div>
-
-                        {{-- Body --}}
-                        <div class="p-4 flex flex-col flex-1">
+                    <div class="admin-record-body">
                             @if ($ag->tanggal_mulai)
-                                <p class="text-xs font-bold mb-1 flex items-center gap-1.5" style="color:var(--primary)">
+                                <p class="admin-record-date">
                                     <i class="fa-solid fa-calendar-day"></i>
                                     {{ $ag->tanggal_mulai->translatedFormat('d F Y') }} @if ($ag->jam_mulai)
                                         · {{ $ag->jam_mulai }}
                                     @endif
                                 </p>
                             @endif
-                            <h3 class="font-extrabold leading-snug mb-1.5 text-base" style="color:var(--ink)">
-                                {{ $ag->judul }}
-                            </h3>
-                            <p class="text-sm line-clamp-2" style="color:var(--muted)">
+                            <p class="admin-record-description">
                                 {{ $ag->deskripsi ?: 'Belum ada deskripsi kegiatan.' }}</p>
 
-                            <div class="flex flex-wrap gap-1.5 mt-3">
+                            <div class="admin-record-tags">
                                 @if ($ag->lokasi)
-                                    <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full"
-                                        style="background:rgba(47,107,58,.1);color:var(--primary)">
+                                    <span>
                                         <i class="fa-solid fa-location-dot"></i> {{ $ag->lokasi }}
                                     </span>
                                 @endif
                                 @if ($ag->penyelenggara)
-                                    <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full"
-                                        style="background:rgba(47,107,58,.1);color:var(--primary)">
+                                    <span>
                                         <i class="fa-solid fa-building"></i> {{ $ag->penyelenggara }}
                                     </span>
                                 @endif
                             </div>
-                        </div>
                     </div>
-
-                    {{-- Actions --}}
-                    <div class="flex items-center justify-between px-4 py-3 " style="border-color:var(--line)">
-                        <a class="btn ghost text-xs flex items-center gap-1.5 py-1.5 px-3"
-                            href="{{ route('admin.agenda.edit', $ag) }}">
-                            <i class="fa-solid fa-pen-to-square"></i> Edit
-                        </a>
-                        <form method="POST" action="{{ route('admin.agenda.destroy', $ag) }}"
-                            onsubmit="return confirm('Hapus agenda ini?');">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn text-xs flex items-center gap-1.5 py-1.5 px-3"
-                                style="background:#dc2626;color:#fff" type="submit">
-                                <i class="fa-solid fa-trash"></i> Hapus
-                            </button>
-                        </form>
-                    </div>
-                </div>
             @endforeach
+            </div>
         </div>
     @endif
 @endsection
-
