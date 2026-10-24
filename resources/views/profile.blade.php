@@ -110,15 +110,13 @@
                 <h2>Perangkat Desa Marindal 2.</h2>
                 <p class="mt-3.5 max-w-[620px]">Susunan perangkat desa yang bekerja bersama untuk melayani warga.</p>
             </div>
-            <div
-                class="grid grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-4 gap-4.5 min-w-0 max-[640px]:gap-3.5">
+            <div class="government-grid">
                 @forelse ($kabinet as $item)
-                    <div class="card" data-aos="fade-up">
-                        <div
-                            class="media relative h-[350px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84]">
+                    <div class="card government-card" data-aos="fade-up">
+                        <div class="government-card-media">
                             <img src="{{ asset('images/' . $item->foto) }}" alt="{{ $item->nama_lengkap }}">
                         </div>
-                        <div class="card-body p-(--panel-padding)">
+                        <div class="card-body government-card-body">
                             <h3>{{ $item->nama_lengkap }}</h3>
                             <p class="meta">{{ $item->jabatan }}</p>
                         </div>

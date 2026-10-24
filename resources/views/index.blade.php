@@ -173,21 +173,33 @@
                 </div>
                 <a class="btn ghost" href="{{ route('news') }}">Baca Semua Berita</a>
             </div>
-            <div class="grid grid-3 gap-4.5 min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-3">
+            <div class="home-news-carousel">
+                <div class="grid grid-3 gap-4.5 min-w-0 max-[640px]:gap-3.5 grid-cols-1 min-[641px]:grid-cols-3 home-news-grid"
+                    aria-label="Berita terbaru">
                 @foreach ($news as $item)
-                    <a data-aos="fade-up" class="card news-card" href="{{ route('news.show', $item) }}">
-                        <div
-                            class="media relative h-[215px] max-[640px]:h-[184px] max-[420px]:h-[168px] [&_img]:h-full [&_img]:w-full [&_img]:saturate-[.9] [&_img]:brightness-[.84] [&_img]:transition-[transform,filter] [&_img]:duration-[420ms] [&_img]:ease-[ease] [&_.badge]:absolute [&_.badge]:left-4 [&_.badge]:top-4 [&_.badge]:bg-[rgba(8,24,18,0.72)] [&_.badge]:backdrop-blur-xl">
-                            <img src="{{ asset('images/' . $item->foto) }}" alt="Musyawarah Desa" />
-                            <span class="badge">{{ $item->tanggal_publikasi }}</span>
+                    <a data-aos="fade-up" class="card news-card home-news-card"
+                        href="{{ route('news.show', $item) }}">
+                        <div class="home-news-card-media">
+                            <img src="{{ asset('images/' . $item->foto) }}" alt="{{ $item->judul }}" />
                         </div>
-                        <div class="card-body p-(--panel-padding)">
-                            <h3>{{ $item->judul }}</h3>
-                            <p class="mt-2.5">{{ $item->ringkasan }}</p>
+                        <div class="card-body home-news-card-body">
+                            <div>
+                                <h3 class="home-news-card-title">{{ $item->judul }}</h3>
+                                <p class="home-news-card-summary">{{ $item->ringkasan }}</p>
+                            </div>
+                            <div class="home-news-card-footer">
+                                <span class="home-news-card-author">
+                                    <i class="fa-regular fa-user" aria-hidden="true"></i>
+                                    <span>{{ $item->penulis }}</span>
+                                </span>
+                                <time class="home-news-card-date" datetime="{{ $item->tanggal_publikasi }}">
+                                    {{ \Carbon\Carbon::parse($item->tanggal_publikasi)->format('d M Y') }}
+                                </time>
+                            </div>
                         </div>
                     </a>
                 @endforeach
-
+                </div>
             </div>
         </div>
     </section>

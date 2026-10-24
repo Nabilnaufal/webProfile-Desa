@@ -70,53 +70,47 @@
                 @endif
             </div>
         @else
-            <div class="grid grid-cols-1 min-[641px]:grid-cols-2 min-[961px]:grid-cols-3 gap-6">
+            <div class="public-agenda-grid">
                 @foreach($agendas as $i => $ag)
-                    <div data-aos="fade-up" data-aos-delay="{{ $i * 100 }}"
-                       class="rounded-2xl overflow-hidden flex flex-col border transition-transform duration-300 hover:-translate-y-1 bg-white"
-                       style="border-color:var(--line);box-shadow:0 2px 12px rgba(0,0,0,.06)">
+                    <article data-aos="fade-up" data-aos-delay="{{ $i * 100 }}"
+                        class="card home-news-card public-agenda-card">
+                        <div class="home-news-card-media">
+                            <img src="{{ $ag->foto ? asset('images/' . $ag->foto) : 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?q=80&w=800&auto=format&fit=crop' }}"
+                                alt="{{ $ag->judul }}">
 
-                        {{-- Media --}}
-                        <div class="relative h-[200px] overflow-hidden bg-slate-900/10">
-                            <img class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                                 style="filter:saturate(.92) brightness(.82)"
-                                 src="{{ $ag->foto ? asset('images/' . $ag->foto) : 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?q=80&w=800&auto=format&fit=crop' }}"
-                                 alt="{{ $ag->judul }}">
-
-                            @if ($ag->kategori)
-                                <span class="absolute text-white text-xs font-bold rounded-full px-2.5 py-1"
-                                      style="top:10px;left:10px;background:rgba(8,24,18,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2)">
-                                    {{ $ag->kategori }}
-                                </span>
-                            @endif
-
-                            <span class="absolute text-white text-xs font-bold rounded-full px-2.5 py-1
-                                {{ $ag->status === 'Akan Datang' ? 'bg-emerald-600' : ($ag->status === 'Berlangsung' ? 'bg-blue-600' : ($ag->status === 'Selesai' ? 'bg-slate-600' : 'bg-rose-600')) }}"
-                                style="top:10px;right:10px">
+                            <span class="agenda-card-category">
+                                {{ $ag->kategori ?: 'Agenda' }}
+                            </span>
+                            <span class="agenda-card-status {{ $ag->status === 'Akan Datang' ? 'is-upcoming' : ($ag->status === 'Berlangsung' ? 'is-live' : ($ag->status === 'Selesai' ? 'is-done' : 'is-cancelled')) }}">
                                 {{ $ag->status }}
                             </span>
                         </div>
-
-                        {{-- Body --}}
-                        <div class="p-5 flex flex-col flex-1 justify-between">
+                        <div class="card-body home-news-card-body">
                             <div>
-                                @if ($ag->tanggal_mulai)
-                                    <p class="text-xs font-bold mb-1.5 flex items-center gap-1.5" style="color:var(--primary)">
-                                        <i class="fa-solid fa-calendar-day"></i> {{ $ag->tanggal_mulai->translatedFormat('d F Y') }} @if($ag->jam_mulai) · {{ $ag->jam_mulai }} @endif
-                                    </p>
-                                @endif
-                                <h3 class="text-lg font-extrabold leading-snug" style="color:var(--ink)">{{ $ag->judul }}</h3>
-                                <p class="text-sm mt-2 line-clamp-3" style="color:var(--muted)">{{ $ag->deskripsi ?: 'Tidak ada rincian deskripsi kegiatan.' }}</p>
+                                <h3 class="home-news-card-title">{{ $ag->judul }}</h3>
+                                <p class="home-news-card-summary">
+                                    {{ $ag->deskripsi ?: 'Tidak ada rincian deskripsi kegiatan.' }}
+                                </p>
                             </div>
 
-                            @if ($ag->lokasi)
-                                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full mt-4 self-start"
-                                      style="background:rgba(47,107,58,.1);color:var(--primary)">
-                                    <i class="fa-solid fa-location-dot"></i> {{ $ag->lokasi }}
+                            <div class="home-news-card-footer agenda-card-footer">
+                                <span class="agenda-card-location">
+                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                    <span>{{ $ag->lokasi ?: ($ag->penyelenggara ?: 'Desa Marindal 2') }}</span>
                                 </span>
-                            @endif
+                                <time class="home-news-card-date" datetime="{{ $ag->tanggal_mulai?->format('Y-m-d') }}">
+                                    @if ($ag->tanggal_mulai)
+                                        <span>{{ $ag->tanggal_mulai->translatedFormat('d M Y') }}</span>
+                                        @if ($ag->jam_mulai)
+                                            <small>{{ stripos($ag->jam_mulai, 'WIB') !== false ? $ag->jam_mulai : $ag->jam_mulai . ' WIB' }}</small>
+                                        @endif
+                                    @else
+                                        <span>Jadwal segera</span>
+                                    @endif
+                                </time>
+                            </div>
                         </div>
-                    </div>
+                    </article>
                 @endforeach
             </div>
         @endif
