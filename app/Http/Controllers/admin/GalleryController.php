@@ -24,8 +24,10 @@ class GalleryController extends Controller
             'kategori' => 'required',
             'tanggal_kegiatan' => 'required',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp',
-            'caption' => 'required',
         ]);
+
+        // Caption sudah tidak digunakan pada kartu galeri publik.
+        $validated['caption'] = '';
 
         // handle upload & konversi ke webp
         if ($request->hasFile('foto')) {
@@ -51,8 +53,9 @@ class GalleryController extends Controller
             'kategori' => 'required',
             'tanggal_kegiatan' => 'required',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp',
-            'caption' => 'required',
         ]);
+
+        $validated['caption'] = $gallery->caption ?? '';
 
         if ($request->hasFile('foto')) {
             $validated['foto'] = ImageService::convertAndSave($request->file('foto'), $gallery->foto);

@@ -72,12 +72,6 @@
                     </div>
                 </div>
 
-                <div class="form-field full col-span-full">
-                    <label class="label">Caption</label>
-                    <textarea class="textarea" name="caption" placeholder="Cerita pendek tentang foto ini...">
-                            {{ old('caption', $gallery->caption ?? '') }}
-                    </textarea>
-                </div>
             </div>
             <div
                 class="actions flex flex-wrap items-center gap-3 mt-7 max-[640px]:gap-2.5 max-[640px]:mt-5.5 max-[420px]:flex-col max-[420px]:items-stretch max-[420px]:[&_.btn]:w-full">

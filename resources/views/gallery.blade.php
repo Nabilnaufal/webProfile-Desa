@@ -20,7 +20,7 @@
     <section class="section py-16 max-[640px]:py-10">
         <div class="container">
             <!-- Filter Kategori -->
-            <div class="flex flex-wrap items-center justify-center gap-2 mb-10" data-aos="fade-up">
+            <div class="gallery-filters flex flex-wrap items-center justify-center gap-2 mb-10" data-aos="fade-up">
                 <button type="button" data-filter="all"
                     class="gallery-filter-btn active px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-[var(--primary)] text-white shadow-sm">
                     Semua
@@ -44,36 +44,29 @@
             </div>
 
             <!-- Grid Galeri Foto -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
 
                 <!-- Foto 1 -->
                 @foreach ($data as $item)
                     <figure
-                        class="gallery-item group bg-white border border-[var(--line)] rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer"
+                        class="gallery-item group cursor-pointer"
                         data-category="{{ $item->kategori }}" data-aos="fade-up">
-                        <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                            <span
-                                class="absolute top-3 left-3 bg-[var(--primary)]/90 backdrop-blur-md text-white text-xs font-semibold px-3 py-1 rounded-full shadow-sm z-10">
+                        <div class="gallery-card-media">
+                            <span class="gallery-card-category">
                                 {{ $item->kategori }}
                             </span>
-                            <img data-gallery-image data-title="{{ $item->judul }}" data-category="{{ $item->Kategori }}"
+                            <img data-gallery-image data-title="{{ $item->judul }}" data-category="{{ $item->kategori }}"
                                 data-date="{{ $item->tanggal_kegiatan }}" data-caption="{{ $item->caption }}"
                                 src="{{ asset('images/' . $item->foto) }}"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                                alt="{{ $item->judul }}" />
+                            <div class="gallery-card-shade" aria-hidden="true"></div>
+                            <figcaption class="gallery-card-caption">
+                                <h3>{{ $item->judul }}</h3>
+                            </figcaption>
+                            <time class="gallery-card-date" datetime="{{ $item->tanggal_kegiatan }}">
+                                {{ \Carbon\Carbon::parse($item->tanggal_kegiatan)->format('d M Y') }}
+                            </time>
                         </div>
-                        <figcaption class="p-5 flex flex-col flex-grow justify-between">
-                            <div>
-                                <div class="flex items-center justify-between text-xs text-[var(--muted)] mb-2">
-                                    <span><i class="fa-regular fa-calendar mr-1"></i>{{ $item->tanggal_kegiatan }} </span>
-                                </div>
-                                <h3
-                                    class="font-bold text-lg text-[var(--ink)] group-hover:text-[var(--primary)] transition-colors">
-                                    {{ $item->judul }}
-                                </h3>
-                                <p class="text-sm text-[var(--muted)] mt-2 line-clamp-2 leading-relaxed">
-                                    {{ $item->caption }}</p>
-                            </div>
-                        </figcaption>
                     </figure>
                 @endforeach
             </div>

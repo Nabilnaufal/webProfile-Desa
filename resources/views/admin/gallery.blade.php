@@ -21,46 +21,47 @@
         <a class="btn" href="{{ route('admin.gallery.form') }}">+ Upload foto</a>
     </div>
 
-    <div class="card card-body p-(--panel-padding)">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="card card-body admin-gallery-panel p-(--panel-padding)">
+        <div class="admin-gallery-grid">
+            @forelse ($data as $item)
+                <figure class="admin-gallery-card group">
+                    <div class="admin-gallery-media">
+                        <img src="{{ asset('images/' . $item->foto) }}" alt="{{ $item->judul }}">
+                        <span class="admin-gallery-category">{{ $item->kategori }}</span>
+                        <div class="admin-gallery-shade" aria-hidden="true"></div>
 
-            <!-- Foto 1 -->
-            @foreach ($data as $item)
-                <figure
-                    class="group border border-[var(--line)] rounded-2xl overflow-hidden bg-white hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
-                    <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                        <img src="{{ asset('images/' . $item->foto) }}"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        <span
-                            class="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
-                            {{ $item->kategori }}
-                        </span>
-                    </div>
-                    <figcaption class="p-4 flex flex-col justify-between flex-grow">
-                        <div>
-                            <h3 class="font-bold text-base text-[var(--ink)]">{{ $item->judul }}</h3>
-                            <p class="text-xs text-[var(--muted)] mt-1">{{ 'Diunggah Pada ' . $item->tanggal_kegiatan }}
+                        <figcaption class="admin-gallery-caption">
+                            <h3>{{ $item->judul }}</h3>
+                            <p>
+                                <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                                {{ \Carbon\Carbon::parse($item->tanggal_kegiatan)->format('d M Y') }}
                             </p>
-                        </div>
-                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-[var(--line)] text-xs">
-                            <a href="{{ route('admin.gallery.edit', $item) }}" title="Edit Data"
-                                class="font-semibold text-[var(--primary)] hover:underline flex items-center gap-1">
-                                <i class="fa-solid fa-pen-to-square"></i> Edit
+                        </figcaption>
+
+                        <div class="admin-gallery-actions" aria-label="Aksi {{ $item->judul }}">
+                            <a href="{{ route('admin.gallery.edit', $item) }}" title="Edit data"
+                                aria-label="Edit {{ $item->judul }}" class="admin-gallery-action edit">
+                                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
                             </a>
                             <form action="{{ route('admin.gallery.destroy', $item) }}" method="POST"
-                                onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                onsubmit="return confirm('Yakin ingin menghapus foto ini?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" title="Hapus Data"
-                                    onclick="if(confirm('Hapus foto ini?')) this.closest('figure').remove()"
-                                    class="font-semibold text-red-600 hover:text-red-800 hover:underline flex items-center gap-1">
-                                    <i class="fa-solid fa-trash"></i> Hapus
+                                <button type="submit" title="Hapus data" aria-label="Hapus {{ $item->judul }}"
+                                    class="admin-gallery-action delete">
+                                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
                                 </button>
                             </form>
                         </div>
-                    </figcaption>
+                    </div>
                 </figure>
-            @endforeach
+            @empty
+                <div class="admin-gallery-empty">
+                    <i class="fa-regular fa-images" aria-hidden="true"></i>
+                    <p>Belum ada foto galeri.</p>
+                    <a class="btn" href="{{ route('admin.gallery.form') }}">Upload foto pertama</a>
+                </div>
+            @endforelse
         </div>
     </div>
     {{-- Pagination --}}
