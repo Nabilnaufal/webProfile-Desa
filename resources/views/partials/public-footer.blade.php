@@ -1,10 +1,15 @@
 @php
     $type = $type ?? 'full';
-    $socialLinks = array_values(array_filter([
-        ['label' => 'TikTok', 'icon' => 'fa-tiktok', 'url' => $appSettings->tiktok_url],
-        ['label' => 'Facebook', 'icon' => 'fa-facebook-f', 'url' => $appSettings->facebook_url],
-        ['label' => 'Instagram', 'icon' => 'fa-instagram', 'url' => $appSettings->instagram_url],
-    ], fn ($social) => filled($social['url'])));
+    $socialLinks = array_values(
+        array_filter(
+            [
+                ['label' => 'TikTok', 'icon' => 'fa-tiktok', 'url' => $appSettings->tiktok_url],
+                ['label' => 'Facebook', 'icon' => 'fa-facebook-f', 'url' => $appSettings->facebook_url],
+                ['label' => 'Instagram', 'icon' => 'fa-instagram', 'url' => $appSettings->instagram_url],
+            ],
+            fn($social) => filled($social['url']),
+        ),
+    );
 @endphp
 
 <footer class="footer">
@@ -32,7 +37,8 @@
                     <div class="mt-5 flex items-center gap-2.5">
                         @foreach ($socialLinks as $social)
                             <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
-                                aria-label="{{ $social['label'] }} {{ $appSettings->nama_desa }}" title="{{ $social['label'] }}"
+                                aria-label="{{ $social['label'] }} {{ $appSettings->nama_desa }}"
+                                title="{{ $social['label'] }}"
                                 class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-white/50 hover:bg-white/10">
                                 <i class="fa-brands {{ $social['icon'] }}" aria-hidden="true"></i>
                             </a>
@@ -57,7 +63,7 @@
                     <h3>Hubungi</h3>
                     <ul>
                         <li><a href="{{ route('contact') }}">(0265) 123-456</a></li>
-                        <li><a href="mailto:halo@desasukamaju.id">halo@desamarindal2.id</a></li>
+                        <li><a href="">halo@desamarindal2.id</a></li>
 
                     </ul>
                 </div>
@@ -88,7 +94,8 @@
                     <div class="mt-5 flex items-center gap-2.5">
                         @foreach ($socialLinks as $social)
                             <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
-                                aria-label="{{ $social['label'] }} {{ $appSettings->nama_desa }}" title="{{ $social['label'] }}"
+                                aria-label="{{ $social['label'] }} {{ $appSettings->nama_desa }}"
+                                title="{{ $social['label'] }}"
                                 class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-white/50 hover:bg-white/10">
                                 <i class="fa-brands {{ $social['icon'] }}" aria-hidden="true"></i>
                             </a>
@@ -114,7 +121,7 @@
                 <div>
                     <h3>Terhubung</h3>
                     <ul>
-                        <li><a href="mailto:halo@desasukamaju.id">halo@desamarindal2.id</a></li>
+                        <li><a href="">halo@desamarindal2.id</a></li>
                         <li><a href="{{ route('contact') }}">Kontak Kami</a></li>
 
                     </ul>

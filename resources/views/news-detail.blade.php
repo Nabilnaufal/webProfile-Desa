@@ -17,7 +17,7 @@
                 <h1 class="mt-4.5">{{ $news->judul }}</h1>
                 <p class="mt-4">{{ $news->ringkasan }}</p>
                 <div class="photo mt-7.5 min-h-[430px] max-[640px]:min-h-65! max-[420px]:min-h-57.5!">
-                    <img src="{{ asset('images/' . $news->foto) }}" alt="Musyawarah Desa Sukamaju">
+                    <img src="{{ asset('images/' . $news->foto) }}" alt="Musyawarah Desa Marindal 2">
                 </div>
                 <div class="mt-7.5 grid gap-4.5 min-w-0 max-[640px]:gap-3.5">
                     <p>{{ $news->isi }}</p>

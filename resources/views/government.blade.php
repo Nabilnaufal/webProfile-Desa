@@ -59,7 +59,7 @@
                 </div>
                 <div data-aos="fade-up" class="card card-body p-(--panel-padding)">
                     <h3>Pengaduan warga</h3>
-                    <p class="mt-2.5">Sampaikan masukan untuk Sukamaju.</p>
+                    <p class="mt-2.5">Sampaikan masukan untuk Desa Marindal 2.</p>
                 </div>
             </div>
         </div>
